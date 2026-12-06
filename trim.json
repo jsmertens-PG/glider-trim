@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796591155244,
+ "updated": 1796591209057,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -51,7 +51,7 @@
      1
     ]
    },
-   "src": "Factory columns of Phil\u2019s trim sheet",
+   "src": "Factory columns of Phil’s trim sheet",
    "updated": 1796582109461
   }
  },
@@ -62,7 +62,7 @@
    "wing": "My Photon XL",
    "date": "2024-02-15",
    "hours": null,
-   "note": "From your spreadsheet: \u201cPhoton XL (jm Feb 2024)\u201d",
+   "note": "From your spreadsheet: “Photon XL (jm Feb 2024)”",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -209,7 +209,7 @@
    "wing": "My Photon XL",
    "date": "2025-01-12",
    "hours": null,
-   "note": "From your spreadsheet: \u201cJan12 2025 post-trim\u201d (v5)",
+   "note": "From your spreadsheet: “Jan12 2025 post-trim” (v5)",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -504,7 +504,7 @@
    "wing": "Zeno 2 S",
    "date": "2023-08-20",
    "hours": null,
-   "note": "From the trim sheet (Phil\u2019s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12\u201314 not measured.",
+   "note": "From the trim sheet (Phil’s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12–14 not measured.",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -656,7 +656,7 @@
    "wing": "Mock Rush 6 ML (50 h)",
    "date": "2026-12-06",
    "hours": "50",
-   "note": "Mock data for trying the app: typical 50 h wear (A/B stretched a few mm, C shrunk 10\u201315 mm), one short C and one long B line.",
+   "note": "Mock data for trying the app: typical 50 h wear (A/B stretched a few mm, C shrunk 10–15 mm), one short C and one long B line.",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -790,7 +790,7 @@
      "A": [
       {
        "c": 0,
-       "p": 0
+       "p": 1
       },
       {
        "c": 0,
@@ -804,11 +804,11 @@
      "B": [
       {
        "c": 1,
-       "p": 1
+       "p": 2
       },
       {
        "c": 1,
-       "p": 1
+       "p": 2
       },
       {
        "c": 0,
@@ -818,15 +818,15 @@
      "C": [
       {
        "c": 1,
-       "p": 1
+       "p": 0
       },
       {
        "c": 1,
-       "p": 1
+       "p": 0
       },
       {
        "c": 1,
-       "p": 1
+       "p": 0
       }
      ]
     },
@@ -834,11 +834,11 @@
      "A": [
       {
        "c": 0,
-       "p": 0
+       "p": 1
       },
       {
        "c": 0,
-       "p": 0
+       "p": 1
       },
       {
        "c": 0,
@@ -848,11 +848,11 @@
      "B": [
       {
        "c": 1,
-       "p": 1
+       "p": 3
       },
       {
        "c": 1,
-       "p": 1
+       "p": 3
       },
       {
        "c": 0,
@@ -862,21 +862,21 @@
      "C": [
       {
        "c": 1,
-       "p": 1
+       "p": 0
       },
       {
        "c": 1,
-       "p": 1
+       "p": 0
       },
       {
        "c": 1,
-       "p": 1
+       "p": 0
       }
      ]
     }
    },
    "created": 1796591095244,
-   "updated": 1796591155244
+   "updated": 1796591206799
   }
  },
  "tomb": {
