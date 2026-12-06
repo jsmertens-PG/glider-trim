@@ -243,21 +243,21 @@ const pgLB={page:()=>'trim',canSync:()=>!!GH.tok(),
   getJson:async()=>{const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path}?ref=${GH.branch}&t=${Date.now()}`,{headers:ghH(),cache:'no-store'});if(r.status===404){ghSha=null;return null}if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();ghSha=j.sha;try{return JSON.parse(b64d(j.content))}catch(e){return null}},
   putJson:async body=>{const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path}`,{method:'PUT',headers:ghH(),body:JSON.stringify({message:'trim data '+new Date().toISOString().slice(0,16),content:b64e(body),branch:GH.branch,...(ghSha?{sha:ghSha}:{})})});if(r.status===409||r.status===422){const e=new Error('conflict');e.conflict=1;throw e}if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();ghSha=j.content&&j.content.sha}};
 function trimCanSync(){return pgLB.canSync()}
-const syncLabel=st=>!trimCanSync()?'Saved on this device · connect':st==='err'?'Sync failed · retry':st==='busy'?'Syncing…':'Live via GitHub';
-async function trimSync(){if(!trimCanSync())return;if(trimSyncing)return trimSyncing;trimSyncing=(async()=>{
+const syncLabel=st=>!trimCanSync()?'Viewing shared checks · connect to edit':st==='err'?'Sync failed · retry':st==='busy'?'Syncing…':'Live via GitHub';
+async function trimSync(){const ro=!trimCanSync();if(trimSyncing)return trimSyncing;trimSyncing=(async()=>{
   const t0=$('tsync');if(t0)t0.textContent=syncLabel('busy');
-  const theirs=await pgLB.getJson()||{};const tomb=Object.assign({},theirs.tomb||{},ST.tomb||{});let changed=false;
+  const theirs=(ro?await fetch(`https://raw.githubusercontent.com/${GH.repo}/${GH.branch}/${GH.path}?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):await pgLB.getJson())||{};const tomb=Object.assign({},theirs.tomb||{},ST.tomb||{});let changed=false;
   for(const kind of ['gliders','sessions']){const t=theirs[kind]||{};
     for(const [id,v] of Object.entries(t)){if(tomb[id]&&tomb[id]>=(v.updated||0))continue;const m=ST[kind][id];if(!m||(v.updated||0)>(m.updated||0)){ST[kind][id]=v;changed=true}}
     for(const id of Object.keys(ST[kind]))if(tomb[id]&&tomb[id]>=(ST[kind][id].updated||0)){delete ST[kind][id];changed=true}}
   ST.tomb=tomb;saveLocal();
   const same=JSON.stringify([theirs.gliders||{},theirs.sessions||{},theirs.tomb||{}])===JSON.stringify([ST.gliders,ST.sessions,tomb]);
-  if(!same)await pgLB.putJson(JSON.stringify({v:1,updated:Date.now(),gliders:ST.gliders,sessions:ST.sessions,tomb},null,1));
+  if(!same&&!ro)await pgLB.putJson(JSON.stringify({v:1,updated:Date.now(),gliders:ST.gliders,sessions:ST.sessions,tomb},null,1));
   const t=$('tsync');if(t)t.textContent=syncLabel('ok');
   const ae=document.activeElement;if(changed&&pgLB.page()==='trim'&&!(ae&&root.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))route()})();
   try{await trimSyncing}catch(e){console.warn('trim sync:',e);trimSyncing=null;if(e.conflict&&!trimSync.retry){trimSync.retry=1;try{await trimSync()}finally{trimSync.retry=0}return}const t=$('tsync');if(t)t.textContent=syncLabel('err')}finally{trimSyncing=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')trimSchedulePush()});
-setTimeout(trimSchedulePush,1500);setInterval(()=>{if(document.visibilityState==='visible'&&trimCanSync()&&!trimSyncing)trimSync()},30000);window.addEventListener('focus',()=>trimSchedulePush());
+setTimeout(trimSchedulePush,1500);setInterval(()=>{if(document.visibilityState==='visible'&&!trimSyncing)trimSync()},trimCanSync()?30000:120000);window.addEventListener('focus',()=>trimSchedulePush());
 /* ---------- trim maths (all relative) ---------- */
 const gliders=()=>[...BUILTIN,...Object.values(ST.gliders)];
 const G=id=>gliders().find(g=>g.id===id);
