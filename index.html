@@ -193,6 +193,30 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 #page-trim .ck:hover { transform: translateY(-2px); box-shadow: 0 1px 1px rgba(20,32,29,.06), 0 6px 10px -4px rgba(20,32,29,.12), 0 20px 34px -16px rgba(20,32,29,.36); border-color: rgba(20,32,29,.16); }
 #page-trim .ck .ckp, #page-trim .ck .ckempty { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(20,32,29,.06); }
 #page-trim .cks { gap: 16px; }
+
+/* workflow stepper */
+#trimApp .flow { display: flex; align-items: center; gap: 10px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+#trimApp .flow ol { list-style: none; margin: 0; padding: 2px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
+#trimApp .flow ol::-webkit-scrollbar { display: none; }
+#trimApp .flow li { flex: none; display: flex; align-items: center; }
+#trimApp .flow .fa { color: #9aa4a1; width: 18px; justify-content: center; } #trimApp .flow .fa svg { width: 16px; height: 16px; }
+#trimApp .flow .fs, #trimApp .flow .fs:hover { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 13px 0 6px; border: 1.5px solid var(--line); border-radius: 999px !important; background: var(--surface); box-shadow: 0 1px 2px rgba(20,32,29,.06); color: var(--ink); font-size: .92rem; font-weight: 600; white-space: nowrap; }
+#trimApp .flow .fs i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 700 12px "JetBrains Mono", monospace; background: #eef1f0; color: var(--muted); }
+#trimApp .flow .fs.done { border-color: color-mix(in srgb, #2e8b74 55%, var(--line)); } #trimApp .flow .fs.done i { background: #2e8b74; color: #fff; }
+#trimApp .flow .fs.on { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 4px 12px -4px rgba(20,32,29,.45); } #trimApp .flow .fs.on i { background: #fff; color: var(--ink); }
+#trimApp .flow .fs:disabled { opacity: .45; box-shadow: none; }
+#trimApp .flow .flib, #trimApp .flow .flib:hover { flex: none; min-height: 34px; padding: 0 12px; border: 1px dashed var(--line); border-radius: 999px !important; background: none; box-shadow: none; font-size: .85rem; color: var(--muted); }
+#trimApp .flow .flib.on { border-style: solid; border-color: var(--ink); color: var(--ink); font-weight: 600; }
+#trimApp .flow .tsync { flex: none; margin-left: 0; }
+@media (max-width: 600px) {
+  #trimApp .flow { gap: 6px; padding: 8px 0 10px; } #trimApp .flow ol { gap: 2px; }
+  #trimApp .flow .fs, #trimApp .flow .fs:hover { min-height: 34px; padding: 0 10px 0 4px; gap: 5px; font-size: .82rem; } #trimApp .flow .fs i { width: 22px; height: 22px; font-size: 11px; }
+  #trimApp .flow .fa { width: 12px; } #trimApp .flow .fa svg { width: 12px; height: 12px; }
+  #trimApp .flow .fs:not(.on) span { display: none; } #trimApp .flow .fs:not(.on), #trimApp .flow .fs:not(.on):hover { padding: 0 5px; } #trimApp .flow ol { justify-content: space-between; } #trimApp .flow .fa { width: 16px; }
+  #trimApp .flow .flib { display: none; }
+}
+/* bigger brand on computers */
+@media (min-width: 760px) { #tbar .in { padding: 12px 18px; } #tbar b { font-size: 1.55rem; gap: 12px; letter-spacing: -.01em; } #tbar b svg { width: 52px; height: 52px; } }
 </style>
 </head>
 <body>
@@ -460,7 +484,10 @@ function symChart(svg,s,after,compact){const CA='#3d6db5',CB='#d08a1e';const dra
 let app=null,view='home',mTab='guided',cursor=0;
 const STEPS=[['home','Checks'],['new','Setup'],['measure','Measure'],['results','Profile'],['loops','Loops'],['gliders','Gliders']];
 function route(){charts.length=0;ro.disconnect();useG(S()&&G(S().gid));if(['measure','results','loops'].includes(view)&&!S())view='home';
-  root.innerHTML=`<nav class="tsteps" aria-label="Trim steps">${STEPS.map(([v,l])=>`<button type="button" data-go="${v}" ${v===view?'aria-current="page"':''} ${!S()&&['measure','results','loops'].includes(v)?'disabled':''}>${l}</button>`).join('')}<span class="tsync" id="tsync" role="button" tabindex="0" style="cursor:pointer">${syncLabel('ok')}</span></nav><div id="app"></div>`;
+  const FLOW=STEPS.filter(x=>x[0]!=='gliders'),cur=FLOW.findIndex(x=>x[0]===view);
+  root.innerHTML=`<nav class="flow" aria-label="Workflow"><ol>${FLOW.map(([v,l],k)=>`${k?'<li class="fa" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li>':''}<li><button type="button" class="fs ${k===cur?'on':''} ${cur>k&&S()?'done':''}" data-go="${v}" ${v===view?'aria-current="step"':''} ${!S()&&['measure','results','loops'].includes(v)?'disabled':''}><i>${cur>k&&S()?'✓':k+1}</i><span>${l}</span></button></li>`).join('')}</ol>
+    <button type="button" class="flib ${view==='gliders'?'on':''}" data-go="gliders" title="Glider library">Gliders</button><span class="tsync" id="tsync" role="button" tabindex="0" style="cursor:pointer">${syncLabel('ok')}</span></nav><div id="app"></div>`;
+  {const on=root.querySelector('.flow .fs.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
   try{const nv=document.getElementById('tbar');if(nv)root.style.setProperty('--tnav',(nv.offsetHeight)+'px')}catch(e){}
   $('tsync').onclick=openSync;
   app=$('app');({home,new:setup,measure,results,loops,gliders:glidersView})[view]();app.querySelectorAll('[data-report]').forEach(b=>b.onclick=openReport)}
@@ -537,7 +564,7 @@ function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').loc
 #page-trim .ckempty{height:56px;margin:10px 0 8px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.82rem;color:var(--muted)}
 #page-trim .ckf{display:flex;flex-wrap:wrap;gap:6px}#page-trim .ckn{font-size:.8rem;margin-top:8px;line-height:1.3}
 #page-trim .ck .sdel{position:absolute;top:8px;right:8px;min-height:28px;padding:0 9px;font-size:.75rem;border-radius:999px;background:var(--surface)}@media(max-width:600px){#page-trim .sess{grid-template-columns:1fr}#page-trim .sess .row{justify-content:start!important}}</style>
-  <div class="hero"><div><h2 class="th1">Glider Trim App</h2>
+  <div class="hero"><div>
   <div class="row"><button class="pri" id="newChk">New trim check</button>${ST.sessions[EX]?'<button class="ghost" id="exBtn">See an example</button>':''}<button class="ghost" data-go="gliders">Glider library</button><button class="ghost" id="syncBtn">${trimCanSync()?'✓ Live sync on':'Turn on live sync'}</button></div></div>
   <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#trimLogo"/></svg></div>
   ${Object.entries(by).map(([w,list])=>`<h2 class="ckw">${esc(w)} <span>${list.length} check${list.length>1?'s':''}</span></h2><div class="cks">${list.map(s=>{const g=G(s.gid),f=filled(s),T=g?total(s):0;let out=0;if(g)['L','R'].forEach(sd=>[0,1,2].forEach(k=>{const v=gs(s,sd,k,false).aoa;if(v!=null&&Math.abs(v-tgt(s))>tol(s))out++}));
