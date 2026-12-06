@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796588340572,
+ "updated": 1796591155244,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -51,7 +51,7 @@
      1
     ]
    },
-   "src": "Factory columns of Phil’s trim sheet",
+   "src": "Factory columns of Phil\u2019s trim sheet",
    "updated": 1796582109461
   }
  },
@@ -62,7 +62,7 @@
    "wing": "My Photon XL",
    "date": "2024-02-15",
    "hours": null,
-   "note": "From your spreadsheet: “Photon XL (jm Feb 2024)”",
+   "note": "From your spreadsheet: \u201cPhoton XL (jm Feb 2024)\u201d",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -209,7 +209,7 @@
    "wing": "My Photon XL",
    "date": "2025-01-12",
    "hours": null,
-   "note": "From your spreadsheet: “Jan12 2025 post-trim” (v5)",
+   "note": "From your spreadsheet: \u201cJan12 2025 post-trim\u201d (v5)",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -504,7 +504,7 @@
    "wing": "Zeno 2 S",
    "date": "2023-08-20",
    "hours": null,
-   "note": "From the trim sheet (Phil’s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12–14 not measured.",
+   "note": "From the trim sheet (Phil\u2019s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12\u201314 not measured.",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -649,6 +649,234 @@
    "created": 1796582109461,
    "updated": 1796584729986,
    "locked": true
+  },
+  "s-mock-rush6-50h": {
+   "id": "s-mock-rush6-50h",
+   "gid": "g-rush6-ml",
+   "wing": "Mock Rush 6 ML (50 h)",
+   "date": "2026-12-06",
+   "hours": "50",
+   "note": "Mock data for trying the app: typical 50 h wear (A/B stretched a few mm, C shrunk 10\u201315 mm), one short C and one long B line.",
+   "tol": 10,
+   "target": 0,
+   "lv": [
+    0,
+    -9,
+    -14,
+    -18
+   ],
+   "m": {
+    "L": {
+     "A": [
+      7377,
+      7346,
+      7300,
+      7314,
+      7209,
+      7170,
+      7092,
+      7100,
+      7003,
+      6943,
+      6855,
+      6839,
+      6739,
+      6746,
+      6518,
+      6444,
+      6414
+     ],
+     "B": [
+      7291,
+      7263,
+      7216,
+      7235,
+      7148,
+      7118,
+      7036,
+      7034,
+      6981,
+      6923,
+      6840,
+      6827,
+      6728,
+      6734,
+      6540,
+      6504,
+      6468
+     ],
+     "C": [
+      7461,
+      7360,
+      7328,
+      7384,
+      7335,
+      7204,
+      7146,
+      7176,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "R": {
+     "A": [
+      7378,
+      7345,
+      7302,
+      7317,
+      7206,
+      7171,
+      7096,
+      7096,
+      7005,
+      6945,
+      6854,
+      6843,
+      6742,
+      6745,
+      6521,
+      6446,
+      6416
+     ],
+     "B": [
+      7293,
+      7263,
+      7219,
+      7238,
+      7146,
+      7109,
+      7036,
+      7035,
+      6986,
+      6923,
+      6842,
+      6829,
+      6730,
+      6735,
+      6543,
+      6503,
+      6467
+     ],
+     "C": [
+      7461,
+      7360,
+      7315,
+      7382,
+      7329,
+      7203,
+      7143,
+      7172,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "lp": {
+    "L": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "B": [
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "C": [
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      }
+     ]
+    },
+    "R": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "B": [
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "C": [
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      }
+     ]
+    }
+   },
+   "created": 1796591095244,
+   "updated": 1796591155244
   }
  },
  "tomb": {
