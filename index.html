@@ -188,10 +188,10 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 
 #trimApp .hero .th1 { margin: 6px 0 18px !important; }
 
-#page-trim .ck { background: linear-gradient(180deg,#ffffff 0%,#f6f8f7 100%); border: 1px solid rgba(20,32,29,.10); border-radius: 16px;
-  box-shadow: 0 1px 1px rgba(20,32,29,.06), 0 3px 6px -2px rgba(20,32,29,.10), 0 16px 30px -12px rgba(20,32,29,.38); transition: transform .15s, box-shadow .15s; }
-#page-trim .ck:hover { transform: translateY(-2px); box-shadow: 0 1px 1px rgba(20,32,29,.06), 0 6px 10px -4px rgba(20,32,29,.12), 0 20px 34px -16px rgba(20,32,29,.36); border-color: rgba(20,32,29,.16); }
-#page-trim .ck .ckp, #page-trim .ck .ckempty { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(20,32,29,.06); }
+#page-trim .cks .ck { background: linear-gradient(180deg,#ffffff 0%,#f1f5f3 100%) !important; border: 1px solid rgba(20,32,29,.13) !important; border-radius: 16px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(20,32,29,.10), 0 4px 8px -2px rgba(20,32,29,.12), 0 18px 30px -14px rgba(20,32,29,.45) !important; transition: transform .15s, box-shadow .15s; }
+#page-trim .cks .ck:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 2px 3px rgba(20,32,29,.12), 0 8px 14px -4px rgba(20,32,29,.16), 0 26px 40px -16px rgba(20,32,29,.5) !important; }
+#page-trim .cks .ck .ckp, #page-trim .cks .ck .ckempty { border-radius: 8px; background: #fff; box-shadow: inset 0 1px 3px rgba(20,32,29,.14); }
 #page-trim .cks { gap: 16px; }
 
 /* workflow stepper: arrow-shaped steps */
@@ -492,7 +492,7 @@ function route(){charts.length=0;ro.disconnect();useG(S()&&G(S().gid));if(['meas
   {const on=root.querySelector('.flow .fs.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
   try{const nv=document.getElementById('tbar');if(nv)root.style.setProperty('--tnav',(nv.offsetHeight)+'px')}catch(e){}
   $('tsync').onclick=openSync;
-  app=$('app');({home,new:setup,measure,results,loops,gliders:glidersView})[view]();app.querySelectorAll('[data-report]').forEach(b=>b.onclick=openReport)}
+  app=$('app');({home,new:setup,measure,results,loops,gliders:glidersView})[view]();app.querySelectorAll('[data-report]').forEach(b=>b.onclick=openReport);app.querySelectorAll('[data-submit]').forEach(b=>b.onclick=openSubmit)}
 const go=v=>{view=v;route();window.scrollTo(0,0)};
 function openReport(){const s=S();if(!s)return;const g=G(s.gid);useG(g);const T=tgt(s),t=tol(s),plan=anyPlan(s),f=filled(s),tot=total(s);
   const pos=[];['L','R'].forEach(sd=>{for(let i=0;i<N;i++){const v=aoa(s,sd,i,false);if(v!=null)pos.push([sd,i,v])}});
@@ -523,6 +523,18 @@ function openReport(){const s=S();if(!s)return;const g=G(s.gid);useG(g);const T=
   spanChart(ov.querySelector('#repSpan'),s,'plan');symChart(ov.querySelector('#repSym'),s,plan,false);
   const fit=()=>{const r=ov.querySelector('.rep');r.style.zoom='';const z=(ov.clientWidth-20)/r.offsetWidth;r.style.zoom=z<1?z:''};fit();window.addEventListener('resize',fit);window.addEventListener('beforeprint',()=>{ov.querySelector('.rep').style.zoom=''});window.addEventListener('afterprint',fit);
   const close=()=>{window.removeEventListener('resize',fit);ov.remove();document.body.classList.remove('trep');route()};ov.querySelector('[data-x]').onclick=close;ov.querySelector('[data-print]').onclick=()=>window.print()}
+function openSubmit(){const s=S();if(!s)return;const g=G(s.gid),f=filled(s);const ov=document.createElement('div');ov.className='rigov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Submit check');
+  ov.innerHTML=`<div class="rigbox" style="max-width:520px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Submit to the shared checks</b><button type="button" class="quiet" data-x aria-label="Close">✕</button></div>
+    <p style="margin:4px 0 10px">${esc(g?g.model+' '+g.size:'')} · ${esc(fdate(s.date))} · ${f} lines. Opens a pre-filled GitHub issue (needs a free GitHub account); press <b>Submit new issue</b> there. It appears for everyone within a few minutes.</p>
+    <label style="display:block;font-size:.85rem;margin-bottom:4px">Your name (shown with the check)</label><input id="subBy" style="width:100%" maxlength="40" value="${esc(lsG('pg-trim-by')||'')}" placeholder="e.g. Phil">
+    <div class="row" style="margin-top:12px;gap:8px"><button type="button" class="pri" data-go-sub ${f?'':'disabled'}>Open GitHub to submit</button><span class="muted" style="font-size:.8rem">${f?'':'Measure some lines first.'}</span></div></div>`;
+  document.body.appendChild(ov);const close=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)close()};ov.querySelector('[data-x]').onclick=close;
+  ov.querySelector('[data-go-sub]').onclick=()=>{const by=ov.querySelector('#subBy').value.trim().slice(0,40);lsS('pg-trim-by',by||null);
+    const pick=({id,gid,wing,date,hours,note,tol,target,lv,m,lp})=>({id,gid,wing,date,hours,note,tol,target,lv,m,lp});
+    const pay={v:1,by,session:pick(s)};if(g&&!g.builtin)pay.glider=g;
+    const body=`Trim check submitted from the Glider trim app.\n\n- Glider: ${g?g.brand+' '+g.model+' '+g.size:s.gid}\n- Date: ${s.date}\n- By: ${by||'anonymous'}\n\n<!-- glider-trim-check -->\n\`\`\`json\n${JSON.stringify(pay)}\n\`\`\`\n`;
+    const url=`https://github.com/${GH.repo}/issues/new?title=${encodeURIComponent('Trim check: '+(g?g.model+' '+g.size:s.gid)+' · '+s.date+(by?' · '+by:''))}&body=${encodeURIComponent(body)}`;
+    window.open(url,'_blank','noopener');close()}}
 function openSync(){const ov=document.createElement('div');ov.className='rigov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Sync');const on=trimCanSync();
   ov.innerHTML=`<div class="rigbox" style="max-width:520px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Live sync via GitHub</b><button type="button" class="quiet" data-x aria-label="Close">✕</button></div>
     <p style="margin:4px 0 10px">${on?'This device is connected. Checks save to GitHub a few seconds after each edit and refresh every 30 s.':'Paste a GitHub token on each device (phone and laptop) once.'}</p>
@@ -553,7 +565,7 @@ function miniProf(s){const g=G(s.gid),n=g.A.length,T=tgt(s),t=tol(s),W=300,H=56,
   h+=`<rect x="0" y="${y(T+t)}" width="${W}" height="${y(T-t)-y(T+t)}" fill="var(--t-band)"/>`;
   pts.forEach(([sd,i],k)=>{const v=aoa(s,sd,i,false);if(v==null)return;const c=Math.abs(v-T)<=t?'var(--ink)':v>T?'var(--t-fast)':'var(--t-slow)';h+=`<rect x="${k*cw+cw*.2}" y="${Math.min(y(v),H/2)}" width="${cw*.6}" height="${Math.max(1.2,Math.abs(y(v)-H/2))}" fill="${c}"/>`});
   return`<svg class="ckp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${h}<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--ink)" stroke-width=".8"/><line x1="${W/2}" x2="${W/2}" y1="0" y2="${H}" stroke="var(--ink)" stroke-width=".8"/></svg>`}
-function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));const by={};ss.forEach(s=>(by[s.wing||'Wing']=by[s.wing||'Wing']||[]).push(s));
+function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));const by={};ss.forEach(s=>{const k=(s.wing||'Wing')+(s.by?' · '+s.by:'');(by[k]=by[k]||[]).push(s)});
   app.innerHTML=`<style>#page-trim .hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center;padding:28px 0 22px}#page-trim .hero svg{width:100%;max-width:220px;justify-self:end}#page-trim .hero h1{font-size:clamp(34px,6vw,52px)}@media(max-width:600px){#page-trim .hero{grid-template-columns:1fr 110px;gap:12px}#page-trim .hero svg{max-width:110px}}#page-trim .sess{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:56px}#page-trim .sess:hover{background:var(--sunk)}#page-trim .srow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line)}#page-trim .srow .sess,#page-trim .srow .sess:hover{border:0;box-shadow:none;border-radius:0}#page-trim .srow .sess:hover{background:var(--sunk)}#page-trim .sdel{min-height:40px;padding:0 10px;font-size:.85rem;border-color:var(--line);color:var(--muted)}#page-trim .sdel.arm{border-color:var(--t-slow);color:var(--t-slow)}#page-trim .exnote{border-left:3px solid var(--t-mint);padding:8px 12px;background:var(--t-mintbg);margin:10px 0}#page-trim .pill{font:500 12px/1 "JetBrains Mono",monospace;padding:5px 7px;border:1px solid var(--line);white-space:nowrap;border-radius:6px}
 #page-trim .ckw{font-family:var(--font-body);font-weight:700;font-size:1.25rem;margin:22px 0 8px;display:flex;align-items:baseline;gap:8px}#page-trim .ckw span{font-size:.8rem;font-weight:500;color:var(--muted)}
 #page-trim .cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
@@ -570,7 +582,7 @@ function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').loc
   <div class="row"><button class="pri" id="newChk">New trim check</button>${ST.sessions[EX]?'<button class="ghost" id="exBtn">See an example</button>':''}<button class="ghost" data-go="gliders">Glider library</button><button class="ghost" id="syncBtn">${trimCanSync()?'✓ Live sync on':'Turn on live sync'}</button></div></div>
   <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#trimLogo"/></svg></div>
   ${Object.entries(by).map(([w,list])=>`<h2 class="ckw">${esc(w)} <span>${list.length} check${list.length>1?'s':''}</span></h2><div class="cks">${list.map(s=>{const g=G(s.gid),f=filled(s),T=g?total(s):0;let out=0;if(g)['L','R'].forEach(sd=>[0,1,2].forEach(k=>{const v=gs(s,sd,k,false).aoa;if(v!=null&&Math.abs(v-tgt(s))>tol(s))out++}));
-    return`<article class="ck"><button class="ckb" data-open="${esc(s.id)}"><div class="ckh"><b>${esc(fdate(s.date))}</b><span class="muted">${g?esc(g.model+' '+g.size):'unknown glider'}</span>${s.parent?'<span class="tag">re-measure</span>':''}${s.id===EX?'<span class="tag">example</span>':''}</div>
+    return`<article class="ck"><button class="ckb" data-open="${esc(s.id)}"><div class="ckh"><b>${esc(fdate(s.date))}</b><span class="muted">${g?esc(g.model+' '+g.size):'unknown glider'}</span>${s.parent?'<span class="tag">re-measure</span>':''}${s.id===EX?'<span class="tag">example</span>':''}${s.by?`<span class="tag" style="color:var(--muted)">by ${esc(s.by)}</span>`:''}</div>
       ${g&&f?miniProf(s):`<div class="ckempty">${f?'':'Not measured yet'}</div>`}
       <div class="ckf"><span class="pill">${f}/${T} lines</span>${f?`<span class="pill ${out?'slow':'okc'}">${out?out+(out>1?' risers out':' riser out'):'in trim'}</span>`:''}${anyPlan(s)?'<span class="pill">loops planned</span>':''}${s.hours?`<span class="pill">${esc(s.hours)} h</span>`:''}</div>
       ${s.note?`<div class="ckn muted">${esc(s.note)}</div>`:''}</button>
@@ -672,7 +684,7 @@ function importText(s,txt){const g=G(s.gid);let n=0,skip=0;
 /* results */
 function results(){const s=S(),g=G(s.gid);
   app.innerHTML=`<style>#page-trim .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}#page-trim .kp div{border-top:2px solid var(--ink);padding-top:6px}#page-trim .kp b{display:block;font:700 30px/1.1 "JetBrains Mono",monospace}</style>
-  ${EXNOTE[s.id]?`<p class="exnote">${esc(EXNOTE[s.id])}</p>`:''}<div style="padding:24px 0 4px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><div class="muted">${esc(s.wing)} · ${esc(g.model+' '+g.size)} · ${esc(s.date)}${s.hours?` · ${esc(s.hours)} h`:''}</div><h2 class="th1">${outCount(s,false)}</h2></div><button type="button" class="quiet" data-report style="flex:none;margin-top:4px">Report PDF</button></div>
+  ${EXNOTE[s.id]?`<p class="exnote">${esc(EXNOTE[s.id])}</p>`:''}<div style="padding:24px 0 4px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><div class="muted">${esc(s.wing)} · ${esc(g.model+' '+g.size)} · ${esc(s.date)}${s.hours?` · ${esc(s.hours)} h`:''}</div><h2 class="th1">${outCount(s,false)}</h2></div><div class="row" style="flex:none;gap:6px;margin-top:4px"><button type="button" class="quiet" data-report>Report PDF</button>${trimCanSync()||s.by?'':'<button type="button" class="quiet" data-submit>Submit</button>'}</div></div>
   <section class="card"><h3 style="font-size:20px">AoA profile across the span</h3><p class="muted" style="margin:4px 0 8px">Factory (A−B) − measured (A−B). Band ±${tol(s)} mm.</p>
   <div class="fig"><svg id="span" role="img" aria-label="AoA deviation per position"></svg></div></section>
   <section class="card"><h3 style="font-size:20px">Riser groups</h3><div class="scroll">${rgTable(s,false)}</div>

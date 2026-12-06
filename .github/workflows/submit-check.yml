@@ -1,0 +1,66 @@
+name: Add submitted trim check
+
+# A visitor taps "Submit" in the app, which opens a pre-filled issue.
+# This job reads the check from the issue, adds it to trim.json on the
+# trim-data branch, then comments and closes the issue.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: trim-data
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: contains(github.event.issue.body, '<!-- glider-trim-check -->')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const reply = async (msg, close) => {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: msg });
+              if (close) await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
+            };
+            // 1. read the JSON block
+            const m = /```json\s*([\s\S]*?)```/.exec(issue.body || '');
+            let pay;
+            try { pay = JSON.parse(m[1]); } catch (e) { return reply('Could not read the check data in this issue. Please submit again from the app.', false); }
+            const s = pay && pay.session;
+            const okArr = (a) => Array.isArray(a) && a.length >= 8 && a.length <= 30 && a.every(v => v === null || (typeof v === 'number' && v > 1000 && v < 20000));
+            const okM = s && s.m && ['L','R'].every(sd => s.m[sd] && okArr(s.m[sd].A) && okArr(s.m[sd].B));
+            if (!s || typeof s.gid !== 'string' || !okM) return reply('This check does not look complete or valid, so it was not added. Please submit again from the app.', false);
+            // 2. clean it up
+            const clip = (t, n) => typeof t === 'string' ? t.replace(/[<>]/g, '').slice(0, n) : null;
+            const id = 's-sub-' + issue.number;
+            const now = Date.now();
+            const sess = {
+              id, gid: s.gid.slice(0, 60), wing: clip(s.wing, 60) || 'Wing', date: /^\d{4}-\d\d-\d\d$/.test(s.date) ? s.date : new Date().toISOString().slice(0, 10),
+              hours: s.hours == null ? null : clip(String(s.hours), 10), note: clip(s.note, 300), tol: Number(s.tol) || 10, target: Number(s.target) || 0,
+              lv: Array.isArray(s.lv) && s.lv.length === 4 ? s.lv.map(Number) : undefined, m: s.m, lp: s.lp || null,
+              by: clip(pay.by, 40) || issue.user.login, src: issue.html_url, created: now, updated: now
+            };
+            // 3. add to trim.json on trim-data (retry if someone else wrote at the same time)
+            for (let tryNo = 0; tryNo < 4; tryNo++) {
+              const { data: f } = await github.rest.repos.getContent({ ...context.repo, path: 'trim.json', ref: 'trim-data' });
+              const doc = JSON.parse(Buffer.from(f.content, 'base64').toString('utf8'));
+              doc.sessions = doc.sessions || {}; doc.gliders = doc.gliders || {};
+              doc.sessions[id] = sess;
+              if (pay.glider && pay.glider.id && !doc.gliders[pay.glider.id] && Array.isArray(pay.glider.A) && Array.isArray(pay.glider.B))
+                doc.gliders[pay.glider.id] = { ...pay.glider, updated: now };
+              doc.updated = now;
+              try {
+                await github.rest.repos.createOrUpdateFileContents({ ...context.repo, path: 'trim.json', branch: 'trim-data', sha: f.sha,
+                  message: `Add submitted check #${issue.number} (${sess.wing}, ${sess.date}, by ${sess.by})`,
+                  content: Buffer.from(JSON.stringify(doc, null, 1)).toString('base64') });
+                return reply(`Thanks! Your check (${sess.wing}, ${sess.date}) is now in the shared checks. It shows up in the app within a few minutes: https://jsmertens-pg.github.io/glider-trim/`, true);
+              } catch (e) { if (e.status !== 409) throw e; }
+            }
+            throw new Error('trim.json kept changing; try re-running this job.');
