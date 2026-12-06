@@ -186,7 +186,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 #trimApp select, #trimApp input:not([type=checkbox]):not([type=radio]), #trimApp textarea, .rigov input { border-radius: 10px !important; }
 #trimApp .cell { border-radius: 8px !important; }
 #page-trim .ent input.lzwild{outline:3px solid var(--t-warn)}
-#page-trim .fig.chordfig{height:190px}#page-trim .chips3{margin:2px 0 4px}#page-trim .chips3 .seg button{min-height:32px;font-size:13px;padding:0 10px}
+#page-trim .fig.chordfig{height:190px}#page-trim .stickyfig .fig.fig2{height:150px;position:relative}#page-trim .stickyfig .fig.fig2 svg{height:100%}#page-trim .flab{position:absolute;right:6px;top:2px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}@media(max-width:600px){#page-trim .stickyfig .fig.fig2{height:112px}}#page-trim .chips3{margin:2px 0 4px}#page-trim .chips3 .seg button{min-height:32px;font-size:13px;padding:0 10px}
 #page-trim .prow.pgap{margin-top:8px}
 #trimApp .cklk{display:inline-flex;margin-left:6px;color:var(--muted);vertical-align:-1px}#trimApp .cklk svg{width:11px;height:13px}#trimApp button.lockb{min-height:40px;padding:0 12px;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:#2e8b74;display:inline-flex;align-items:center;gap:6px}#trimApp button.lockb.on{color:var(--ink);background:var(--sunk);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}#trimApp button.lockb.lzflash{animation:lzf .7s}#page-trim input[readonly]{color:var(--muted)}#page-trim .lzlock,#trimApp .lzlock{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin:0 0 6px;border:1px solid var(--line);border-left:4px solid var(--t-warn);background:var(--surface);font-size:.9rem}#trimApp .lzlock.lzflash{animation:lzf .7s}@keyframes lzf{0%{background:rgba(208,138,30,.35)}100%{background:var(--surface)}}
 
@@ -385,7 +385,7 @@ const lname=(g,l,i)=>{const R=g&&RIG[g.rig],nm=R&&{A:R.aName,B:R.bName,C:R.cName
 const skipRL=(g,l,k)=>{const R=g&&RIG[g.rig];return!!(R&&R.skip&&R.skip.includes(l+k))};
 const rlab=(g,l,k)=>{const R=g&&RIG[g.rig];return R&&R.mlab&&R.mlab[l]&&R.mlab[l][k]||l+'R'+(k+1)};
 const lineDelta=(s,sd,l,i)=>{const [L,k]=riserOf(G(s.gid),l,i);return dl(s,sd,L,k)};
-function carries(g,L,k){const out={A:[],B:[],C:[]};ROWS(g).forEach(l=>{for(let i=0;i<N;i++){const [r,kk]=riserOf(g,l,i);if(r===L&&kk===k)out[l].push(i+1)}});
+function carries(g,L,k){const out={A:[],B:[],C:[]};ROWS(g).forEach(l=>{for(let i=0;i<N;i++){if(!meas(g,l,i))continue;const [r,kk]=riserOf(g,l,i);if(r===L&&kk===k)out[l].push(i+1)}});
   const nm=(l,a)=>{if(!a.length)return'';const n=a.map(i=>lname(g,l,i-1)),f=n[0],e=n[n.length-1];return a.length===1?f:f[0]===e[0]&&!/[a-z]$/.test(e)?f+'–'+e.slice(1):f+'–'+e};return[nm('A',out.A),nm('B',out.B),nm('C',out.C)].filter(Boolean).join(' ')}
 const RCOL=['#2e8b74','#c26a1b','#6a4bb3','#7d858c'];
 const hasRig=g=>!!(g&&RIG[g.rig]&&RIG[g.rig].A);
@@ -817,7 +817,7 @@ function loops(){const s=S(),c3=is3(G(s.gid));fitM(s);
   <div class="lhd"><div><h2 class="th1">Plan riser loops</h2><p class="muted">Target ${fmt(tgt(s))} mm</p></div><button type="button" class="quiet" data-report>Report PDF</button><button type="button" class="quiet" data-rigopen title="Rigging diagram"><svg viewBox="0 0 20 14" width="18" height="13" aria-hidden="true"><path d="M2 3h16" stroke="#6a4bb3" stroke-width="2"/><path d="M4 3L9 12M10 3v9M16 3l-6 9" stroke="#2e8b74" stroke-width="1.4" fill="none"/></svg>Rigging</button></div>
   <div class="seg" role="group" aria-label="Loop plan"><button type="button" data-plan="cur">Current</button><button type="button" data-plan="0">${c3?'Keep A':'B out first'}</button><button type="button" data-plan="1">Best fit</button><button type="button" data-plan="2">With symmetry</button></div>
   <section class="card stickyfig ${ST.lview==='sym'?'withsym':''}" id="stk"><button type="button" class="symsw" id="symsw" aria-pressed="${ST.lview==='sym'}"><i></i>Symmetry</button>
-    ${c3?`<div class="chips3">${chips('lm',ST.lmet||'front',[['front','Front A−B'],['rear','Rear B−C'],['chord','Profile']])}</div>`:''}<div class="fig" id="figA"><svg id="span" role="img" aria-label="Profile now and after planned loops"></svg></div>
+    ${c3?`<div class="chips3">${chips('lm',ST.lmet==='chord'?'chord':'span',[['span','A−B + B−C'],['chord','Profile']])}</div>`:''}<div class="fig ${c3&&ST.lmet!=='chord'?'fig2':''}" id="figA">${c3&&ST.lmet!=='chord'?'<div class="flab">Front A−B</div>':''}<svg id="span" role="img" aria-label="Profile now and after planned loops"></svg></div>${c3&&ST.lmet!=='chord'?'<div class="fig fig2" id="figR"><div class="flab">Rear B−C</div><svg id="spanR" role="img" aria-label="Rear B−C now and after planned loops"></svg></div>':''}
     <div id="figS" ${ST.lview==='sym'?'':'hidden'}><svg id="symL" role="img" aria-label="Symmetry after loops" style="width:100%;display:block"></svg></div><div id="vd"></div></section>
   <div class="rg" id="rg"></div>
   <section class="card"><h3 style="font-size:20px">Work list</h3><div id="work"></div>
@@ -827,7 +827,7 @@ function loops(){const s=S(),c3=is3(G(s.gid));fitM(s);
     <tr><td>Ozone line sheets</td><td class="mono">−11</td><td class="mono">–</td><td class="mono">–</td></tr>
     <tr><td>Aerofix</td><td class="mono">−9</td><td class="mono">−14</td><td class="mono">−18</td></tr></tbody></table>
   <p class="muted" style="font-size:.78rem;margin:6px 0 0">Ozone builds factory loops as 11 mm on every line. Check centres see 8–12 mm per loop on maillons, more on soft links.</p></section>`;
-  const lm=c3?(ST.lmet||'front'):'front';if(lm==='chord')chordChart($('span'),s,'plan');else spanChart($('span'),s,'plan',lm);symChart($('symL'),s,true,true);
+  if(c3&&ST.lmet==='chord')chordChart($('span'),s,'plan');else{spanChart($('span'),s,'plan');if(c3)spanChart($('spanR'),s,'plan','rear')}symChart($('symL'),s,true,true);
   app.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{ST.lmet=b.dataset.lm;saveLocal();route()});
   $('symsw').onclick=()=>{ST.lview=ST.lview==='sym'?'aoa':'sym';saveLocal();$('symsw').setAttribute('aria-pressed',ST.lview==='sym');$('figS').hidden=ST.lview!=='sym';$('stk').classList.toggle('withsym',ST.lview==='sym');charts.forEach(c=>c())};
   let segMark=()=>{};
