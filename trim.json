@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796582109461,
+ "updated": 1796582198782,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -51,7 +51,7 @@
      1
     ]
    },
-   "src": "Factory columns of Phil\u2019s trim sheet",
+   "src": "Factory columns of Phil’s trim sheet",
    "updated": 1796582109461
   }
  },
@@ -62,7 +62,7 @@
    "wing": "My Photon XL",
    "date": "2024-02-15",
    "hours": null,
-   "note": "From your spreadsheet: \u201cPhoton XL (jm Feb 2024)\u201d",
+   "note": "From your spreadsheet: “Photon XL (jm Feb 2024)”",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -208,7 +208,7 @@
    "wing": "My Photon XL",
    "date": "2025-01-12",
    "hours": null,
-   "note": "From your spreadsheet: \u201cJan12 2025 post-trim\u201d (v5)",
+   "note": "From your spreadsheet: “Jan12 2025 post-trim” (v5)",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -655,7 +655,7 @@
    "wing": "Zeno 2 S",
    "date": "2023-08-20",
    "hours": null,
-   "note": "From the trim sheet (Phil\u2019s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12\u201314 not measured.",
+   "note": "From the trim sheet (Phil’s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12–14 not measured.",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -667,33 +667,33 @@
    "m": {
     "L": {
      "A": [
-      7387.0,
-      7277.0,
-      7242.0,
-      7273.0,
-      7172.0,
-      7028.0,
-      6958.0,
-      6985.0,
-      6741.0,
-      6628.0,
-      6571.0,
+      7387,
+      7277,
+      7242,
+      7273,
+      7172,
+      7028,
+      6958,
+      6985,
+      6741,
+      6628,
+      6571,
       null,
       null,
       null
      ],
      "B": [
-      7323.0,
-      7235.0,
-      7201.0,
-      7217.0,
-      7122.0,
-      6993.0,
-      6917.0,
-      6926.0,
-      6727.0,
-      6636.0,
-      6592.0,
+      7323,
+      7235,
+      7201,
+      7217,
+      7122,
+      6993,
+      6917,
+      6926,
+      6727,
+      6636,
+      6592,
       null,
       null,
       null
@@ -701,33 +701,33 @@
     },
     "R": {
      "A": [
-      7377.0,
-      7268.0,
-      7234.0,
-      7266.0,
-      7174.0,
-      7029.0,
-      6957.0,
-      6980.0,
-      6737.0,
-      6630.0,
-      6563.0,
+      7377,
+      7268,
+      7234,
+      7266,
+      7174,
+      7029,
+      6957,
+      6980,
+      6737,
+      6630,
+      6563,
       null,
       null,
       null
      ],
      "B": [
-      7322.0,
-      7231.0,
-      7195.0,
-      7215.0,
-      7122.0,
-      6988.0,
-      6918.0,
-      6929.0,
-      6728.0,
-      6632.0,
-      6593.0,
+      7322,
+      7231,
+      7195,
+      7215,
+      7122,
+      6988,
+      6918,
+      6929,
+      6728,
+      6632,
+      6593,
       null,
       null,
       null
@@ -804,6 +804,7 @@
  "tomb": {
   "s-mxa2mi6b4wfh": 1796455273054,
   "s-mxa2z836hrhz": 1796455277400,
-  "s-photon-2025-01-pre": 1796493157273
+  "s-photon-2025-01-pre": 1796493157273,
+  "s-zeno2-phil-2023-08": 1796493124525
  }
 }
