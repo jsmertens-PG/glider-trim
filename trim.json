@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796584729986,
+ "updated": 1796588340572,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -51,7 +51,7 @@
      1
     ]
    },
-   "src": "Factory columns of Phil\u2019s trim sheet",
+   "src": "Factory columns of Phil’s trim sheet",
    "updated": 1796582109461
   }
  },
@@ -62,7 +62,7 @@
    "wing": "My Photon XL",
    "date": "2024-02-15",
    "hours": null,
-   "note": "From your spreadsheet: \u201cPhoton XL (jm Feb 2024)\u201d",
+   "note": "From your spreadsheet: “Photon XL (jm Feb 2024)”",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -209,7 +209,7 @@
    "wing": "My Photon XL",
    "date": "2025-01-12",
    "hours": null,
-   "note": "From your spreadsheet: \u201cJan12 2025 post-trim\u201d (v5)",
+   "note": "From your spreadsheet: “Jan12 2025 post-trim” (v5)",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -504,7 +504,7 @@
    "wing": "Zeno 2 S",
    "date": "2023-08-20",
    "hours": null,
-   "note": "From the trim sheet (Phil\u2019s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12\u201314 not measured.",
+   "note": "From the trim sheet (Phil’s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12–14 not measured.",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -649,161 +649,6 @@
    "created": 1796582109461,
    "updated": 1796584729986,
    "locked": true
-  },
-  "s-mxc8489r39br": {
-   "id": "s-mxc8489r39br",
-   "gid": "g-alpina5-xs",
-   "wing": "My Alpina 5 XS",
-   "date": "2026-12-06",
-   "hours": "",
-   "note": "",
-   "tol": 10,
-   "target": 0,
-   "lv": [
-    0,
-    -9,
-    -14,
-    -18
-   ],
-   "m": {
-    "L": {
-     "A": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "B": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "R": {
-     "A": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "B": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    }
-   },
-   "lp": {
-    "L": {
-     "A": [
-      {
-       "c": 0,
-       "p": 0
-      },
-      {
-       "c": 0,
-       "p": 0
-      },
-      {
-       "c": 1,
-       "p": 1
-      }
-     ],
-     "B": [
-      {
-       "c": 1,
-       "p": 1
-      },
-      {
-       "c": 1,
-       "p": 1
-      },
-      {
-       "c": 1,
-       "p": 1
-      }
-     ]
-    },
-    "R": {
-     "A": [
-      {
-       "c": 0,
-       "p": 0
-      },
-      {
-       "c": 0,
-       "p": 0
-      },
-      {
-       "c": 1,
-       "p": 1
-      }
-     ],
-     "B": [
-      {
-       "c": 1,
-       "p": 1
-      },
-      {
-       "c": 1,
-       "p": 1
-      },
-      {
-       "c": 1,
-       "p": 1
-      }
-     ]
-    }
-   },
-   "created": 1796584655584,
-   "updated": 1796584729986,
-   "locked": true
   }
  },
  "tomb": {
@@ -811,6 +656,7 @@
   "s-mxa2z836hrhz": 1796455277400,
   "s-photon-2025-01-pre": 1796493157273,
   "s-zeno2-phil-2023-08": 1796493124525,
-  "s-mxc4c6oz6wsu": 1796582303237
+  "s-mxc4c6oz6wsu": 1796582303237,
+  "s-mxc8489r39br": 1796588338354
  }
 }
