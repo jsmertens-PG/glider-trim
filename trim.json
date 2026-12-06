@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796584541145,
+ "updated": 1796584624259,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -51,7 +51,7 @@
      1
     ]
    },
-   "src": "Factory columns of Phil\u2019s trim sheet",
+   "src": "Factory columns of Phil’s trim sheet",
    "updated": 1796582109461
   }
  },
@@ -62,7 +62,7 @@
    "wing": "My Photon XL",
    "date": "2024-02-15",
    "hours": null,
-   "note": "From your spreadsheet: \u201cPhoton XL (jm Feb 2024)\u201d",
+   "note": "From your spreadsheet: “Photon XL (jm Feb 2024)”",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -208,7 +208,7 @@
    "wing": "My Photon XL",
    "date": "2025-01-12",
    "hours": null,
-   "note": "From your spreadsheet: \u201cJan12 2025 post-trim\u201d (v5)",
+   "note": "From your spreadsheet: “Jan12 2025 post-trim” (v5)",
    "tol": 10,
    "target": 0,
    "lv": [
@@ -493,7 +493,7 @@
     }
    },
    "created": 1796493158834,
-   "updated": 1796584380286
+   "updated": 1796584621858
   },
   "s-zeno2-phil-2023-08": {
    "id": "s-zeno2-phil-2023-08",
@@ -501,7 +501,7 @@
    "wing": "Zeno 2 S",
    "date": "2023-08-20",
    "hours": null,
-   "note": "From the trim sheet (Phil\u2019s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12\u201314 not measured.",
+   "note": "From the trim sheet (Phil’s Zeno 2 S). Loops not recorded; factory loops assumed. Tip 12–14 not measured.",
    "tol": 10,
    "target": 0,
    "lv": [
