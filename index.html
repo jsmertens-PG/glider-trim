@@ -232,8 +232,8 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 <script>
 (()=>{'use strict';
 /* ---------- data ---------- */
-let N=13,GB=[4,8],DRAFTG=null;const LN=['none','single','girth hitch','double'],LS=['—','1×','girth','2×'],LV=[0,-9,-14,-18];
-const grp=i=>i<GB[0]?0:i<GB[1]?1:2,GRN=()=>['1–'+GB[0],(GB[0]+1)+'–'+GB[1],GB[1]+1>=N?''+N:(GB[1]+1)+'–'+N],useG=g=>{N=g&&g.A?g.A.length:13;GB=(g&&RIG[g.rig]&&RIG[g.rig].gb)||[4,8]};
+let N=13;const LN=['none','single','girth hitch','double'],LS=['—','1×','girth','2×'],LV=[0,-9,-14,-18];
+const grp=i=>i<4?0:i<8?1:2,GRN=()=>['1–4','5–8','9–'+N],useG=g=>{N=g&&g.A?g.A.length:13};
 const LY={"XS":{"A":[6649,6554,6521,6551,6484,6358,6294,6306,6150,6038,5978,5917,5912],"B":[6611,6521,6487,6515,6450,6330,6265,6271,6137,6043,6002,5936,5936]},"S":{"A":[6979,6881,6846,6878,6806,6674,6607,6618,6449,6332,6267,6197,6191],"B":[6938,6844,6809,6838,6761,6635,6567,6572,6429,6330,6285,6216,6217]},"MS":{"A":[7259,7157,7121,7154,7077,6940,6869,6880,6702,6579,6510,6437,6431],"B":[7214,7117,7081,7110,7031,6900,6829,6834,6687,6584,6536,6457,6457]},"ML":{"A":[7521,7415,7378,7412,7331,7190,7117,7128,6946,6818,6746,6670,6663],"B":[7476,7376,7338,7369,7289,7153,7079,7084,6925,6817,6767,6691,6690]},"L":{"A":[7752,7643,7605,7639,7559,7412,7336,7347,7159,7027,6952,6872,6864],"B":[7707,7604,7566,7597,7524,7383,7306,7311,7152,7040,6989,6893,6892]}};
 const FL={A:[0,0,1],B:[1,1,1]};
 const SHEETG={"photon":{"S":{"A":[6979,6882,6847,6878,6809,6678,6612,6623,6444,6327,6266,6189,6183],"B":[6945,6851,6816,6845,6765,6639,6571,6576,6431,6330,6286,6208,6209]},"MS":{"A":[7258,7157,7121,7153,7075,6939,6869,6880,6696,6573,6508,6430,6424],"B":[7218,7121,7085,7114,7033,6902,6831,6836,6687,6582,6535,6450,6450]}}};
@@ -241,8 +241,7 @@ const NEWG={"zeolite":{"S":{"A":[7197.6,7173.6,7139.6,7144.6,7061.6,7033.6,6963.
 const BUILTIN=[...Object.keys(LY).map(sz=>({id:'g-lyght-'+sz.toLowerCase(),brand:'Ozone',model:'Lyght',size:sz,A:LY[sz].A,B:LY[sz].B,fl:FL,rig:'ozone2',lvo:1,src:'Ozone Lyght line details (OzoneCAD, Sep 2024)',builtin:1})),
   {id:'g-photon-xl',brand:'Ozone',model:'Photon',size:'XL',A:[8009,7898,7859,7894,7816,7665,7587,7597,7398,7260,7186,7102,7094],B:[7979,7872,7833,7865,7783,7638,7558,7562,7403,7285,7231,7124,7123],fl:FL,rig:'ozone2',src:'Factory columns of your Photon XL trim sheet',builtin:1},
   ...[['alpina5','Alpina 5','Ozone Alpina 5 line chart (OzoneCAD, Nov 2025)','ozone3',FL],['delta5','Delta 5','Ozone Delta 5 line chart (OzoneCAD, 2025)','ozone3',FL],['zeolite','Zeolite GT','Ozone Zeolite GT line chart','zeolite',{A:[0,0,0],B:[1,1,1]}]].map(x=>(x.push(NEWG),x)).concat([['photon','Photon','Factory columns of your trim sheet (Jerome_Trims.xlsx)','ozone2',FL,SHEETG]])
-    .flatMap(([k,model,src,rig,fl,D])=>Object.keys(D[k]).map(sz=>({id:'g-'+k+'-'+sz.toLowerCase(),brand:'Ozone',model,size:sz,A:D[k][sz].A,B:D[k][sz].B,fl,rig,src,builtin:1}))),
-  {id:'g-ufo2-14',brand:'AirDesign',model:'UFO 2',size:'14',A:[5395,5315,5270,5255,5270,5300,5185,5115,5055,5025,4890],B:[5445,5380,5340,5330,5340,5380,5310,5230,5160,5110,5070],fl:{A:[0,0,0],B:[0,0,0]},rig:'ufo2',src:'AirDesign UFO2-14 line sheet (XS19-14 rev2, linked lengths)',builtin:1}];
+    .flatMap(([k,model,src,rig,fl,D])=>Object.keys(D[k]).map(sz=>({id:'g-'+k+'-'+sz.toLowerCase(),brand:'Ozone',model,size:sz,A:D[k][sz].A,B:D[k][sz].B,fl,rig,src,builtin:1})))];
 const mk=(LA,LB,RA,RB)=>({L:{A:LA,B:LB},R:{A:RA,B:RB}});
 const lpOf=(LAc,LBc,RAc,RBc,LAp,LBp,RAp,RBp)=>({L:{A:LAc.map((c,g)=>({c,p:LAp[g]})),B:LBc.map((c,g)=>({c,p:LBp[g]}))},R:{A:RAc.map((c,g)=>({c,p:RAp[g]})),B:RBc.map((c,g)=>({c,p:RBp[g]}))}});
 const nb=a=>a.concat([null,null]);
@@ -338,15 +337,7 @@ function loopLegend(s){const v=lv(s);return`<div class="lpl">${LN.map((n,k)=>`<d
   <p class="muted" style="margin:6px 0 0;font-size:.8rem"></p>`}
 /* rigging: Ozone two-liner layout (Lyght; Photon assumed the same platform) */
 const T=(n,...c)=>({n,c}),LA=i=>({leaf:'A',i:i-1}),LB=i=>({leaf:'B',i:i-1}),LC=i=>({leaf:'C',i:i-1}),LX=(i,nm)=>({leaf:'C',i:i-1,nm});
-const RIG={ufo2:{gb:[6,10],aTabs:6,aux:'B riser',noAuxRiser:1,noA3:1,mlab:{A:['AR1+2','AR3',''],B:['BR1','BR2','BR3']},rmap:{A10:['B',2],B10:['B',1]},
-    aName:['A1a','A2a','A3a','A4a','A5a','A6a','A7','A8','A9','A10','A11'],bName:['B1c','B2c','B3c','B4c','B5c','B6c','B7','B8','B9','B10','B11'],
-    notes:['Three risers (A, B, C). Positions 1–6 hang on AR1/AR2 and BR1, 7–10 on AR3 and BR2.','A1–A6: measure the A1a–A6a points (front tab), not b or c. B1–B6: measure B1c–B6c, the front point on the B riser (B1d–B6d sit behind it).','A11 hangs on BR3 (B riser), B11 on BR2: measure A11 from the B riser; riser loops only shift it with the B lines.','Factory lengths from the UFO2-14 line sheet (linked lengths). C lines move with the C riser; not measured. AV12 and the tip lines (A12–13, B12–14, C12–14, D12–14) are left out.'],
-    A:[{root:'A riser',k:0,t:T('AR1+AR2',T('1A1',LA(1),LA(2)),T('1A2',LA(3),LA(4)),T('1A3',LA(5),LA(6)))},
-       {root:'A riser',k:1,t:T('AR3',T('1A4',LA(7),LA(8)),T('1A5',LA(9),LA(10)))}],
-    B:[{root:'B riser',k:0,t:T('BR1',T('2B1',LB(1),LB(2)),T('2B2',LB(3),LB(4)),T('2B3',LB(5),LB(6)))},
-       {root:'B riser',k:1,t:T('BR2',T('2B4',LB(7)),T('2B5',LB(8),LB(9)),T('2B6',LB(10),LB(11)))},
-       {root:'B riser',k:2,t:T('BR3',T('1A6',LA(11)))}]},
-  ozone2:{stabB:11,aux:'AR3 riser',notes:['B12–13 (stabilo) hang on AR3: measure from AR3; riser loops can’t change AoA there.','A1–A8: measure the A1a–A8a points (front tab), not the b tab behind.','C lines move with their BR riser; not measured.'],
+const RIG={ozone2:{stabB:11,aux:'AR3 riser',notes:['B12–13 (stabilo) hang on AR3: measure from AR3; riser loops can’t change AoA there.','A1–A8: measure the A1a–A8a points (front tab), not the b tab behind.','C lines move with their BR riser; not measured.'],
   A:[{root:'A riser',k:0,t:T('AR1',T('AM1',LA(1),LA(2)),T('AM2',LA(3),LA(4)))},
      {root:'A riser',k:1,t:T('AR2',T('AM3',LA(5),LA(6)),T('AM4',LA(7),LA(8)))},
      {root:'AR3 riser',k:2,t:T('AR3',T('AML1',T('AM5',LA(9),LA(10)),LA(11)),T('AML2',T('AM6',LA(12),LB(12)),T('AM7',LA(13),LB(13))))}],
@@ -370,26 +361,25 @@ const RIG={ufo2:{gb:[6,10],aTabs:6,aux:'B riser',noAuxRiser:1,noA3:1,mlab:{A:['A
   B:[{root:'B riser',k:0,t:T('BR1',T('CML1',LB(1),LC(1),LB(2),LC(2)),T('CML2',LB(3),LC(3),LB(4),LC(4)))},
      {root:'B riser',k:1,t:T('BR2',T('CML3',LB(5),LC(5),LB(6),LC(6)),T('CML4',LB(7),LC(7),LB(8),LC(8)))},
      {root:'B riser',k:2,t:T('BR3',T('BML1',T('BMU1',LB(9),LB(10)),T('BMU2',LB(11),LB(12))),T('BML2',LB(13),LB(14)))}]}};
-function riserOf(g,l,i){const R=g&&RIG[g.rig];if(R){if(R.rmap&&R.rmap[l+i])return R.rmap[l+i];if(R.tipA!=null&&i>=R.tipA)return['A',3];if(l==='B'&&R.stabB!=null&&i>=R.stabB)return['A',2]}return[l,grp(i)]}
-const lname=(g,l,i)=>{const R=g&&RIG[g.rig],nm=R&&R[l==='A'?'aName':'bName'];return nm&&nm[i]?nm[i]:l+(i+1)};
-const rlab=(g,l,k)=>{const R=g&&RIG[g.rig];return R&&R.mlab?R.mlab[l][k]:l+'R'+(k+1)};
+function riserOf(g,l,i){const R=g&&RIG[g.rig];if(R){if(R.tipA!=null&&i>=R.tipA)return['A',3];if(l==='B'&&R.stabB!=null&&i>=R.stabB)return['A',2]}return[l,grp(i)]}
+const lname=(g,l,i)=>{const R=g&&RIG[g.rig];return l==='B'&&R&&R.bName&&R.bName[i]?R.bName[i]:l+(i+1)};
 const lineDelta=(s,sd,l,i)=>{const [L,k]=riserOf(G(s.gid),l,i);return dl(s,sd,L,k)};
 function carries(g,L,k){const out={A:[],B:[]};['A','B'].forEach(l=>{for(let i=0;i<N;i++){const [r,kk]=riserOf(g,l,i);if(r===L&&kk===k)out[l].push(i+1)}});
   const nm=(l,a)=>{if(!a.length)return'';const n=a.map(i=>lname(g,l,i-1)),f=n[0],e=n[n.length-1];return a.length===1?f:f[0]===e[0]?f+'–'+e.slice(1):f+'–'+e};return[nm('A',out.A),nm('B',out.B)].filter(Boolean).join(' ')}
 const RCOL=['#2e8b74','#c26a1b','#6a4bb3','#7d858c'];
 const hasRig=g=>!!(g&&RIG[g.rig]&&RIG[g.rig].A);
-function rigSvg(g,o={}){const R=RIG[g.rig];if(!hasRig(g))return'';useG(g);const AT=R.aTabs??8,HL=o.hlc||'var(--ink)',mini=!!o.mini,X=i=>40+(N-1-i)*600/(N-1),YA=[16,85,128,163],YB=[528,455,405,370];
-  const leafPt=l=>l.leaf==='A'?[X(l.i),l.i<AT?205:225]:l.leaf==='B'?[X(l.i),300]:[X(l.i)+12,322];
+function rigSvg(g,o={}){const R=RIG[g.rig];if(!hasRig(g))return'';useG(g);const HL=o.hlc||'var(--ink)',mini=!!o.mini,X=i=>40+(N-1-i)*600/(N-1),YA=[16,85,128,163],YB=[528,455,405,370];
+  const leafPt=l=>l.leaf==='A'?[X(l.i),l.i<8?205:225]:l.leaf==='B'?[X(l.i),300]:[X(l.i)+12,322];
   const leaves=n=>n.leaf?[n]:n.c.flatMap(leaves);
   const hl=o.hl?`${o.hl[0]}${o.hl[1]}`:null;const onPath=n=>hl&&leaves(n).some(x=>x.leaf+x.i===hl);
   let edges='',labels='',dots='';
   const draw=(side,tr)=>{const col=RCOL[tr.k],Y=side==='A'?YA:YB;
     const rootX=side==='A'?(tr.root==='A riser'?470:430):400;
-    const walk=(n,px,py,d)=>{let x,y;if(n.leaf){[x,y]=leafPt(n);if(n.leaf==='A'&&n.i<AT){y=190}}else{const ls=leaves(n);x=ls.reduce((t,q)=>t+leafPt(q)[0],0)/ls.length;y=Y[d]}
+    const walk=(n,px,py,d)=>{let x,y;if(n.leaf){[x,y]=leafPt(n);if(n.leaf==='A'&&n.i<8){y=190}}else{const ls=leaves(n);x=ls.reduce((t,q)=>t+leafPt(q)[0],0)/ls.length;y=Y[d]}
       const on=onPath(n),op=(hl&&!on)||o.dim?.22:1;edges+=`<path d="M${px} ${py}L${x} ${y}" stroke="${on?HL:col}" stroke-width="${on?3.2*(o.k||1):1.6*(o.k||1)}" opacity="${op}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
       if(!n.leaf&&!mini)labels+=`<text x="${(px+x)/2+(side==='A'?6:6)}" y="${(py+y)/2}" font-size="10" fill="var(--muted)" opacity="${op}">${n.n}</text>`;
-      if(n.leaf){const pts=n.leaf==='A'&&n.i<AT?[[x-7,214,'a'],[x+7,234,'b']]:[[x,y,'']];
-        if(n.leaf==='A'&&n.i<AT)pts.forEach(([qx,qy],j)=>edges+=`<path d="M${x} ${y}L${qx} ${qy}" stroke="${on?HL:col}" stroke-width="${on&&j===0?3*(o.k||1):1.4*(o.k||1)}" opacity="${on&&j===1?.5:op}" stroke-linecap="round"/>`);
+      if(n.leaf){const pts=n.leaf==='A'&&n.i<8?[[x-7,214,'a'],[x+7,234,'b']]:[[x,y,'']];
+        if(n.leaf==='A'&&n.i<8)pts.forEach(([qx,qy],j)=>edges+=`<path d="M${x} ${y}L${qx} ${qy}" stroke="${on?HL:col}" stroke-width="${on&&j===0?3*(o.k||1):1.4*(o.k||1)}" opacity="${on&&j===1?.5:op}" stroke-linecap="round"/>`);
         pts.forEach(([qx,qy,ab],k)=>{const fill=o.dots?o.dots(n.leaf,n.i):null;const big=on&&(n.leaf!=='A'||n.i>=8||ab==='a');
           dots+=`<circle cx="${qx}" cy="${qy}" r="${(big?7:4.2)*(o.k||1)**.6}" fill="${big?HL:(fill||'var(--surface)')}" stroke="${on?HL:col}" stroke-width="${big?2.5:1.5}" opacity="${(hl&&!on)||o.dim?.35:1}"/>`;
           if(!mini&&ab!=='b')labels+=`<text x="${qx+7}" y="${qy+(n.leaf==='C'?12:-6)}" font-size="9" fill="var(--muted)">${n.nm||(n.leaf==='B'?lname(g,'B',n.i):n.leaf==='C'?(R.cName||'C')+(n.i+1):'A'+(n.i+1)+ab)}${n.leaf==='B'&&isStab(g,'B',n.i)?' tip':''}</text>`})}
@@ -397,11 +387,11 @@ function rigSvg(g,o={}){const R=RIG[g.rig];if(!hasRig(g))return'';useG(g);const 
     walk(tr.t,rootX,Y[0],1)};
   R.A.forEach(t=>draw('A',t));R.B.forEach(t=>draw('B',t));
   const ribs=Array.from({length:N},(_,i)=>`<line x1="${X(i)}" x2="${X(i)}" y1="198" y2="332" stroke="var(--line)"/>`+(o.noNum?'':`<text x="${X(i)}" y="${mini?350:350}" text-anchor="middle" font-size="${mini?14:11}" fill="var(--muted)" font-family="var(--font-data)">${i+1}</text>`)).join('');
-  if(o.inner)return`<rect x="18" y="196" width="656" height="140" fill="var(--sunk)" rx="10"/>${ribs}${edges}${dots}<circle cx="470" cy="16" r="5" fill="var(--ink)"/>${R.noAuxRiser?'':'<circle cx="430" cy="16" r="5" fill="var(--ink)"/>'}<circle cx="400" cy="528" r="5" fill="var(--ink)"/>`;
-  const roots=mini?'':`<text x="476" y="14" font-size="12" fill="var(--ink)">A riser</text><text x="424" y="14" font-size="12" fill="var(--ink)" text-anchor="end">${R.noAuxRiser?'':R.aux||'AR3 riser'}</text><text x="408" y="540" font-size="12" fill="var(--ink)">B riser</text>`;
+  if(o.inner)return`<rect x="18" y="196" width="656" height="140" fill="var(--sunk)" rx="10"/>${ribs}${edges}${dots}<circle cx="470" cy="16" r="5" fill="var(--ink)"/><circle cx="430" cy="16" r="5" fill="var(--ink)"/><circle cx="400" cy="528" r="5" fill="var(--ink)"/>`;
+  const roots=mini?'':`<text x="476" y="14" font-size="12" fill="var(--ink)">A riser</text><text x="424" y="14" font-size="12" fill="var(--ink)" text-anchor="end">${R.aux||'AR3 riser'}</text><text x="408" y="540" font-size="12" fill="var(--ink)">B riser</text>`;
   return`<svg viewBox="0 0 690 548" role="img" aria-label="Rigging of the ${esc(g.model)}, half wing, tip at left, centre at right" style="width:100%;height:auto;display:block${mini?'':';min-width:600px'}">
     <rect x="18" y="196" width="656" height="140" fill="var(--sunk)" rx="10"/>${ribs}${edges}${dots}${labels}${roots}
-    <circle cx="470" cy="16" r="5" fill="var(--ink)"/>${R.noAuxRiser?'':'<circle cx="430" cy="16" r="5" fill="var(--ink)"/>'}<circle cx="400" cy="528" r="5" fill="var(--ink)"/>
+    <circle cx="470" cy="16" r="5" fill="var(--ink)"/><circle cx="430" cy="16" r="5" fill="var(--ink)"/><circle cx="400" cy="528" r="5" fill="var(--ink)"/>
     ${mini?'':`<text x="22" y="190" font-size="11" fill="var(--muted)">tip</text><text x="668" y="190" font-size="11" fill="var(--muted)" text-anchor="end">centre</text>`}</svg>`}
 function rigFull(g,l,i,sd){if(!hasRig(g))return'';useG(g);const HLC=RCOL[riserOf(g,l,i)[1]],X=k=>40+(N-1-k)*600/(N-1);
   const half=side=>rigSvg(g,{mini:true,inner:true,noNum:true,k:2.6,hl:side===sd?[l,i]:null,dim:side!==sd,hlc:HLC});
@@ -415,7 +405,7 @@ function rigView(){const s=S(),g=(s&&G(s.gid))||G(ST.rigG)||G('g-lyght-l');useG(
     app.innerHTML=segCss+`<div style="padding:24px 0 6px"><h2 class="th1">${esc(g.brand+' '+g.model)} rigging</h2><p class="muted">Half wing, tip left. Colour = riser group.${g.model==='Photon'?' Photon assumed to share the Lyght’s rigging (same platform).':g.model==='Delta 5'||g.model==='Alpina 5'?' Alpina 5 and Delta 5 share the same line plan.':''}</p></div>
     ${hasRig(g)?`${can?`<div class="row" style="margin:6px 0">${chips('rm',mode,[['risers','Riser groups'],['now','AoA now'],['after','AoA after loops']])}${mode!=='risers'?chips('rs',side,[['L','Left'],['R','Right']]):''}</div>`:''}
     <div class="scroll" style="border:1px solid var(--line)">${rigSvg(g,{dots})}</div>
-    <div class="row" style="margin:8px 0;gap:14px;font-size:.9rem">${[0,1,2,3].filter(k=>k<3||RIG[g.rig].A.some(t=>t.k===k)).map(k=>`<span><i style="display:inline-block;width:14px;height:4px;background:${RCOL[k]};vertical-align:middle;margin-right:6px"></i>${RIG[g.rig].noA3&&k===2?'':`${rlab(g,'A',k)}: ${carries(g,'A',k)}`}${k<3?`${RIG[g.rig].noA3&&k===2?'':' · '}${rlab(g,'B',k)}: ${carries(g,'B',k)}`:''}</span>`).join('')}</div>
+    <div class="row" style="margin:8px 0;gap:14px;font-size:.9rem">${[0,1,2,3].filter(k=>k<3||RIG[g.rig].A.some(t=>t.k===k)).map(k=>`<span><i style="display:inline-block;width:14px;height:4px;background:${RCOL[k]};vertical-align:middle;margin-right:6px"></i>AR${k+1}: ${carries(g,'A',k)}${k<3?` · BR${k+1}: ${carries(g,'B',k)}`:''}</span>`).join('')}</div>
     ${mode!=='risers'&&can?'<p class="muted">Black in tolerance · blue fast · red slow</p>':''}
     <section class="card"><h3>For trimming</h3><ul style="margin:8px 0 0;padding-left:20px">${(RIG[g.rig].notes||[]).map(x=>`<li>${x}</li>`).join('')}</ul></section>`:`<p>No rigging diagram for this glider.</p>`}
     <div class="row"><span class="muted">Glider:</span>${chips('rg2',g.id,gliders().filter(x=>hasRig(x)).map(x=>[x.id,x.model+' '+x.size]))}</div>`;
@@ -560,10 +550,10 @@ function openSync(){const ov=document.createElement('div');ov.className='rigov';
   ov.querySelector('[data-save]').onclick=async()=>{const v=ov.querySelector('#ghTok').value.trim();const m=ov.querySelector('#ghMsg');if(!v){m.textContent='Paste the token first.';return}
     m.textContent='Checking…';try{const r=await fetch(`https://api.github.com/repos/${GH.repo}`,{headers:{Authorization:'Bearer '+v,Accept:'application/vnd.github+json'}});const j=await r.json();if(!r.ok||!(j.permissions&&j.permissions.push))throw 0;lsS('pg-trim-gh',v);m.textContent='Connected.';await trimSync();close()}catch(e){m.textContent='That token can’t write to glider-trim. Check steps 3–4.'}};
   const off=ov.querySelector('[data-off]');if(off)off.onclick=()=>{lsS('pg-trim-gh',null);close()}}
-function openRig(){const s=S(),g=(view==='new'&&DRAFTG&&G(DRAFTG))||(s&&G(s.gid))||G(ST.lastG)||G('g-lyght-l');if(!hasRig(g))return;const ov=document.createElement('div');ov.className='rigov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rigging diagram');
+function openRig(){const s=S(),g=(s&&G(s.gid))||G(ST.lastG)||G('g-lyght-l');if(!hasRig(g))return;const ov=document.createElement('div');ov.className='rigov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Rigging diagram');
   ov.innerHTML=`<div class="rigbox"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>${esc(g.model)} rigging</b><button type="button" class="quiet" data-rigclose aria-label="Close">✕</button></div>
     <div class="scroll">${rigSvg(g,{})}</div>
-    <div style="display:grid;gap:2px;margin-top:8px;font-size:.82rem">${[0,1,2,3].filter(k=>k<3||RIG[g.rig].A.some(t=>t.k===k)).map(k=>`<span><i style="display:inline-block;width:14px;height:4px;background:${RCOL[k]};vertical-align:middle;margin-right:6px"></i>${RIG[g.rig].noA3&&k===2?'':`${rlab(g,'A',k)}: ${carries(g,'A',k)}`}${k<3?`${RIG[g.rig].noA3&&k===2?'':' · '}${rlab(g,'B',k)}: ${carries(g,'B',k)}`:''}</span>`).join('')}</div>
+    <div style="display:grid;gap:2px;margin-top:8px;font-size:.82rem">${[0,1,2,3].filter(k=>k<3||RIG[g.rig].A.some(t=>t.k===k)).map(k=>`<span><i style="display:inline-block;width:14px;height:4px;background:${RCOL[k]};vertical-align:middle;margin-right:6px"></i>AR${k+1}: ${carries(g,'A',k)}${k<3?` · BR${k+1}: ${carries(g,'B',k)}`:''}</span>`).join('')}</div>
     <p class="muted" style="margin:6px 0 0;font-size:.8rem">Half wing, tip left · A risers top, B riser bottom.</p></div>`;
   const close=()=>{ov.remove();document.removeEventListener('keydown',kd)},kd=e=>{if(e.key==='Escape')close()};
   ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-rigclose]'))close()});document.addEventListener('keydown',kd);document.body.appendChild(ov);ov.querySelector('[data-rigclose]').focus()}
@@ -609,25 +599,25 @@ function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').loc
 /* setup */
 function chips(name,val,opts){return`<div class="seg" role="radiogroup">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${v===val}" data-${name}="${esc(v)}">${esc(l)}</button>`).join('')}</div>`}
 const segCss=`<style>#page-trim .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink)}#page-trim .seg button{border:0;border-right:1px solid var(--line);min-height:40px;padding:0 12px;font-size:15px}#page-trim .seg button:last-child{border-right:0}#page-trim .seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}#page-trim .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#page-trim .form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}</style>`;
-function riserSketch(s,sd,key,hl){const g=G(s.gid),R=g&&RIG[g.rig],aux=!!(R&&R.aux&&!R.noAuxRiser),ML=(l,k)=>R&&R.mlab?R.mlab[l][k]:l+'R'+(k+1),W=372,H=170,top=40,by=top+30;
+function riserSketch(s,sd,key,hl){const g=G(s.gid),R=g&&RIG[g.rig],aux=!!(R&&R.aux),W=372,H=170,top=40,by=top+30;
   const Ax=[38,98,aux?166:158],Bx=[238,296,354],sA=(Ax[0]+Ax[1])/2,sB=Bx[1];
   const mail=(x,l,k,sx)=>{const v=s.lp[sd][l][k][key],on=hl===sd+l+k,col=RCOL[k],dim=hl&&!on?.4:1,c=carries(g,l,k).split(' ');
     return`<g opacity="${dim}"><path d="M${x} ${by} L${sx} ${by+26}" stroke="#2b2b2b" stroke-width="4"/><line x1="${x}" x2="${x}" y1="${top}" y2="${c.length>1?26:18}" stroke="${col}" stroke-width="${on?3:1.6}"/>
     <rect x="${x-19}" y="${top}" width="38" height="30" rx="8" fill="${on?col:'var(--surface)'}" stroke="${col}" stroke-width="2"/>
-    <text x="${x}" y="${top+12.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${on?'#fff':col}" ${ML(l,k).length>3?'font-size="9"':''}>${ML(l,k)}</text>
+    <text x="${x}" y="${top+12.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${on?'#fff':col}">${l}R${k+1}</text>
     <text x="${x}" y="${top+25}" text-anchor="middle" font-size="10" font-weight="${v?700:400}" fill="${on?'#fff':v?'var(--ink)':'var(--muted)'}">${LS[v]}</text>
     ${c.map((t,j)=>`<text x="${x}" y="${9+j*9}" text-anchor="middle" font-size="8.5" fill="var(--muted)">${t}</text>`).join('')}</g>`};
   let h=`<rect x="${sA-6}" y="${by+24}" width="12" height="${H-by-24}" rx="3" fill="#2b2b2b"/><rect x="${sB-6}" y="${by+24}" width="12" height="${H-by-24}" rx="3" fill="#2b2b2b"/>
     ${aux?`<path d="M${Ax[2]} ${by} L${Ax[2]-6} ${H-2}" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/><text x="${Ax[2]+2}" y="${H-24}" font-size="9" fill="var(--muted)">${R.aux}</text>`:''}
     <text x="${sA+10}" y="${H-6}" font-size="10" fill="var(--muted)">A riser</text><text x="${sB+10}" y="${H-6}" font-size="10" fill="var(--muted)">B riser</text>`;
-  [0,1].forEach(k=>h+=mail(Ax[k],'A',k,sA));h+=R&&R.noA3?'':aux?mail(Ax[2],'A',2,Ax[2]).replace(/<path d="M[^"]*" stroke="#2b2b2b" stroke-width="4"\/>/,''):mail(Ax[2],'A',2,sA);
+  [0,1].forEach(k=>h+=mail(Ax[k],'A',k,sA));h+=aux?mail(Ax[2],'A',2,Ax[2]).replace(/<path d="M[^"]*" stroke="#2b2b2b" stroke-width="4"\/>/,''):mail(Ax[2],'A',2,sA);
   [0,1,2].forEach(k=>h+=mail(Bx[k],'B',k,sB));
   return`<svg viewBox="0 0 ${W} ${H}" class="rsk" role="img" aria-label="${SIDE[sd]} risers: current loops" style="width:100%;max-width:440px;display:block;margin:6px auto 6px">${h}</svg>`}
-function loopGrid(s,key,ro){return`<div class="lgw">${['L','R'].map(sd=>`<div class="lgs"><h4 style="margin:6px 0 0">${SIDE[sd]} risers</h4><div data-rsk="${sd}">${riserSketch(s,sd,key)}</div><table><thead><tr><th>Group</th><th>A riser</th><th>B riser</th></tr></thead><tbody>${[0,1,2].map(g=>`<tr><td><i style="display:inline-block;width:4px;height:16px;background:${RCOL[g]};vertical-align:middle;margin-right:6px"></i>${g+1} <span class="muted">· ${GRN()[g]}</span></td>${['A','B'].map(l=>{const G0=G(s.gid),RR=G0&&RIG[G0.rig];return l==='A'&&g===2&&RR&&RR.noA3?'<td class="muted" style="text-align:center">–</td>':`<td><select data-lp="${sd}${l}${g}" data-k="${key}" ${ro?'disabled':''} aria-label="${SIDE[sd]} ${l}R${g+1}" style="width:100%;border-left:3px solid ${RCOL[g]}">${LN.map((n,k)=>`<option value="${k}" ${s.lp[sd][l][g][key]===k?'selected':''}>${n}</option>`).join('')}</select></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</div>`}
+function loopGrid(s,key,ro){return`<div class="lgw">${['L','R'].map(sd=>`<div class="lgs"><h4 style="margin:6px 0 0">${SIDE[sd]} risers</h4><div data-rsk="${sd}">${riserSketch(s,sd,key)}</div><table><thead><tr><th>Group</th><th>A riser</th><th>B riser</th></tr></thead><tbody>${[0,1,2].map(g=>`<tr><td><i style="display:inline-block;width:4px;height:16px;background:${RCOL[g]};vertical-align:middle;margin-right:6px"></i>${g+1} <span class="muted">· ${GRN()[g]}</span></td>${['A','B'].map(l=>`<td><select data-lp="${sd}${l}${g}" data-k="${key}" ${ro?'disabled':''} aria-label="${SIDE[sd]} ${l}R${g+1}" style="width:100%;border-left:3px solid ${RCOL[g]}">${LN.map((n,k)=>`<option value="${k}" ${s.lp[sd][l][g][key]===k?'selected':''}>${n}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</div>`}
 function setup(){let s=S();const isNew=!s;
   if(isNew){const g=G(ST.lastG)||G('g-lyght-l');useG(g);s={id:uid('s-'),gid:g.id,wing:'My '+g.model+' '+g.size,date:today(),hours:'',note:'',tol:10,target:0,lv:defLV(g).slice(),m:{L:{A:Array(N).fill(null),B:Array(N).fill(null)},R:{A:Array(N).fill(null),B:Array(N).fill(null)}},lp:null,created:Date.now()};carry(s)}
   const draft=s;const models=[...new Set(gliders().map(g=>g.brand+' '+g.model))];
-  const paint=()=>{DRAFTG=draft.gid;const g=G(draft.gid);useG(g);fitM(draft);const sizes=gliders().filter(x=>x.brand+' '+x.model===g.brand+' '+g.model);
+  const paint=()=>{const g=G(draft.gid);useG(g);fitM(draft);const sizes=gliders().filter(x=>x.brand+' '+x.model===g.brand+' '+g.model);
   app.innerHTML=segCss+`<div style="padding:26px 0 8px"><h2 class="th1">${isNew?'New trim check':'Check setup'}</h2></div>
   <section class="card"><h3 style="font-size:20px;margin-bottom:10px">Glider</h3>${chips('model',g.brand+' '+g.model,models.map(m=>[m,m]))}<div style="height:8px"></div>${chips('size',g.id,sizes.map(x=>[x.id,x.size]))}
   <p class="muted" style="margin:8px 0 0">Factory reference: ${esc(g.src)}. <button type="button" class="linkb" data-go="gliders">Add another glider</button></p></section>
@@ -650,7 +640,7 @@ function setup(){let s=S();const isNew=!s;
   paint()}
 function carry(s){const g=G(s.gid),prev=Object.values(ST.sessions).filter(x=>x.wing===s.wing&&x.gid===s.gid&&x.id!==s.id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0))[0];
   if(prev){s.lp=JSON.parse(JSON.stringify(prev.lp));['L','R'].forEach(sd=>['A','B'].forEach(l=>s.lp[sd][l].forEach(x=>{x.c=x.p}))); s.lv=lv(prev).slice();s.carryNote=`From your ${prev.date} check, planned loops done.`}
-  else{s.lp={L:{A:g.fl.A.map(c=>({c,p:c})),B:g.fl.B.map(c=>({c,p:c}))},R:{A:g.fl.A.map(c=>({c,p:c})),B:g.fl.B.map(c=>({c,p:c}))}};{const fx=['A','B'].flatMap(l=>[0,1,2].filter(k=>g.fl[l][k]).map(k=>l+'R'+(k+1))).join(', ');s.carryNote=fx?`Factory: ${fx} with one loop.`:'Factory: no loops on the risers.'}}}
+  else{s.lp={L:{A:g.fl.A.map(c=>({c,p:c})),B:g.fl.B.map(c=>({c,p:c}))},R:{A:g.fl.A.map(c=>({c,p:c})),B:g.fl.B.map(c=>({c,p:c}))}};s.carryNote=`Factory: ${['A','B'].flatMap(l=>[0,1,2].filter(k=>g.fl[l][k]).map(k=>l+'R'+(k+1))).join(', ')||'no loops'} with one loop.`}}
 
 /* measure */
 function seq(s){const g=G(s.gid),q=[];['L','R'].forEach(sd=>['A','B'].forEach(l=>{for(let i=0;i<N;i++)if(meas(g,l,i))q.push([sd,l,i])}));return q}
@@ -695,7 +685,7 @@ function measure(){const s=S(),g=G(s.gid),q=seq(s);if(cursor>=q.length)cursor=0;
   app.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{mTab=b.dataset.mt;measure()});$('toRes').onclick=()=>go('results');
   const body=$('mbody');
   if(mTab==='guided'){const paint=()=>{const [sd,l,i]=q[cursor],v=s.m[sd][l][i],f=g[l][i];
-    body.innerHTML=`<div class="big"><div><div class="muted">${SIDE[sd]} wing · ${(r=>{const RR=RIG[g.rig];return RR&&RR.mlab&&RR.mlab[r[0]][r[1]]||r[0]+'R'+(r[1]+1)})(riserOf(g,l,i))} · ${cursor+1} of ${q.length}</div><div class="lab">${SIDE[sd][0]} · ${lname(g,l,i)}</div><div class="muted mono" style="margin-top:6px">factory ${f} mm</div>${riserOf(g,l,i)[0]!==l?`<div class="warnc" style="font-size:.9rem;margin-top:4px">Measure from ${(RIG[g.rig]&&RIG[g.rig].aux)||'AR3'}</div>`:''}${g.rig==='ufo2'?(i<6?`<div class="muted" style="font-size:.9rem;margin-top:4px">${l==='A'?`A${i+1}a point (front tab), not b or c`:`B${i+1}c point (front B), not B${i+1}d`}</div>`:''):l==='A'&&i<8?`<div class="muted" style="font-size:.9rem;margin-top:4px">${g.rig==='zeolite'?`A${i+1} point (front), not B${i+1} behind it`:`A${i+1}a point (front tab)`}</div>`:''}</div>
+    body.innerHTML=`<div class="big"><div><div class="muted">${SIDE[sd]} wing · ${(r=>r[0]+'R'+(r[1]+1))(riserOf(g,l,i))} · ${cursor+1} of ${q.length}</div><div class="lab">${SIDE[sd][0]} · ${lname(g,l,i)}</div><div class="muted mono" style="margin-top:6px">factory ${f} mm</div>${l==='B'&&riserOf(g,l,i)[0]==='A'?`<div class="warnc" style="font-size:.9rem;margin-top:4px">Measure from ${(RIG[g.rig]&&RIG[g.rig].aux)||'AR3'}</div>`:''}${l==='A'&&i<8?`<div class="muted" style="font-size:.9rem;margin-top:4px">${g.rig==='zeolite'?`A${i+1} point (front), not B${i+1} behind it`:`A${i+1}a point (front tab)`}</div>`:''}</div>
       <div><label class="muted" for="bigIn">Reading (mm)</label><input id="bigIn" inputmode="decimal" autocomplete="off" value="${v??''}"><div id="live" class="mono" style="min-height:24px;margin-top:6px;text-align:right"></div></div></div>
       ${hasRig(g)?`<details class="minirig" style="margin-top:8px" ${ST.miniRig===false?'':'open'}><summary class="muted" style="cursor:pointer;min-height:36px;display:flex;align-items:center">Line path</summary>${rigFull(g,l,i,sd)}</details>`:''}
       <div class="row" style="margin-top:10px"><button id="prev">Back</button><button id="skip" class="ghost">Skip</button><button class="pri" id="next" style="margin-left:auto">Next</button></div>
@@ -722,13 +712,7 @@ function measure(){const s=S(),g=G(s.gid),q=seq(s);if(cursor>=q.length)cursor=0;
     <p class="muted"></p>`;
     const run=txt=>{const r=importText(s,txt);$('impMsg').textContent=r;$('cnt').textContent=filled(s)+'/'+total(s);persist('sessions',s)};
     $('impBtn').onclick=()=>{if(LK){lzLockMsg();return}run($('impTa').value)};$('impFile').onchange=e=>{if(LK){lzLockMsg();return}const f=e.target.files[0];if(f)f.text().then(t=>{$('impTa').value=t;run(t)})}}}
-function importText(s,txt){const g=G(s.gid);let n=0,skip=0;const RR=RIG[g.rig];
-  if(RR&&RR.aName){const dict={};['A','B'].forEach(l=>{for(let i=0;i<N;i++)if(meas(g,l,i))dict[lname(g,l,i).toLowerCase()]=[l,i]});
-    txt.split(/\r?\n/).forEach(line=>{const m=line.match(/(?:^|[^A-Za-z0-9])([AB]\d{1,2}[a-d]?)(?![A-Za-z0-9])/i);if(!m)return;const hit=dict[m[1].toLowerCase()];const rest=line.replace(m[0],' ');
-      const sd=/(^|[^a-z])(l|left|links)([^a-z]|$)/i.test(rest)?'L':/(^|[^a-z])(r|right|rechts)([^a-z]|$)/i.test(rest)?'R':null;const v=(rest.match(/\d{4}(?:[.,]\d+)?/)||[])[0];
-      if(!hit||!sd||!v){skip++;return}s.m[sd][hit[0]][hit[1]]=parseFloat(v.replace(',','.'));n++});
-    if(n)return`Imported ${n} readings${skip?`, skipped ${skip} lines`:''}.`;skip=0}
-
+function importText(s,txt){const g=G(s.gid);let n=0,skip=0;
   txt.split(/\r?\n/).forEach(line=>{const m=line.match(/(?:^|[^A-Za-z])([AB])(\d{1,2})([ab])?(?![A-Za-z0-9])/i);if(!m)return;const rest=line.replace(m[0],' ');
     const sd=/(^|[^a-z])(l|left|links)([^a-z]|$)/i.test(rest)?'L':/(^|[^a-z])(r|right|rechts)([^a-z]|$)/i.test(rest)?'R':null;const i=+m[2]-1,l=m[1].toUpperCase(),v=(rest.match(/\d{4}(?:[.,]\d+)?/)||[])[0];
     if(!sd||i<0||i>=N||!v||(m[3]||'').toLowerCase()==='b'||!meas(g,l,i)){skip++;return}s.m[sd][l][i]=parseFloat(v.replace(',','.'));n++});
@@ -782,7 +766,7 @@ function loops(){const s=S();
   $('symsw').onclick=()=>{ST.lview=ST.lview==='sym'?'aoa':'sym';saveLocal();$('symsw').setAttribute('aria-pressed',ST.lview==='sym');$('figS').hidden=ST.lview!=='sym';$('stk').classList.toggle('withsym',ST.lview==='sym');charts.forEach(c=>c())};
   let segMark=()=>{};
   const paint=()=>{$('rg').innerHTML=['L','R'].map(sd=>[0,1,2].map(g=>{const n=gs(s,sd,g,false),a=gs(s,sd,g,true);return`<div class="rc" style="--rc:${RCOL[g]}"><div class="rch"><span class="rcn">${SIDE[sd]} ${g+1}<small>${GRN()[g]}</small></span><span class="rcv mono"><span class="${cls(n.aoa,s)}">${fmt(n.aoa)}</span><span class="ar">→</span><b class="${cls(a.aoa,s)}">${fmt(a.aoa)}</b></span></div>
-    ${['A','B'].map(l=>{const x=s.lp[sd][l][g],d=lv(s)[x.p]-lv(s)[x.c],G0=G(s.gid);if(l==='A'&&g===2&&RIG[G0.rig]&&RIG[G0.rig].noA3)return'';return`<div class="rrow"><div class="rl"><b>${rlab(G0,l,g)}</b><small>${carries(G(s.gid),l,g)}</small></div><div class="tg" role="radiogroup" aria-label="${SIDE[sd]} ${l}R${g+1}: now ${LN[x.c]}, plan">${LN.map((nm,k)=>`<button role="radio" aria-checked="${x.p===k}" title="${nm}" class="${k===x.c?'now':''}${k===x.p?(x.p===x.c?' keep':' to'):''}" data-p="${sd}${l}${g}${k}">${LS[k]}</button>`).join('')}<svg class="tarr" aria-hidden="true"></svg></div><div class="rd mono">${x.p!==x.c?`${d>0?'+':''}${d}`:''}</div></div>`}).join('')}</div>`}).join('')).join('');
+    ${['A','B'].map(l=>{const x=s.lp[sd][l][g],d=lv(s)[x.p]-lv(s)[x.c];return`<div class="rrow"><div class="rl"><b>${l}R${g+1}</b><small>${carries(G(s.gid),l,g)}</small></div><div class="tg" role="radiogroup" aria-label="${SIDE[sd]} ${l}R${g+1}: now ${LN[x.c]}, plan">${LN.map((nm,k)=>`<button role="radio" aria-checked="${x.p===k}" title="${nm}" class="${k===x.c?'now':''}${k===x.p?(x.p===x.c?' keep':' to'):''}" data-p="${sd}${l}${g}${k}">${LS[k]}</button>`).join('')}<svg class="tarr" aria-hidden="true"></svg></div><div class="rd mono">${x.p!==x.c?`${d>0?'+':''}${d}`:''}</div></div>`}).join('')}</div>`}).join('')).join('');
     requestAnimationFrame(()=>$('rg').querySelectorAll('.tg').forEach(tg=>{const a=tg.querySelector('.now'),b=tg.querySelector('.to'),sv=tg.querySelector('.tarr');if(!a||!b){sv.innerHTML='';return}
       const r=tg.getBoundingClientRect(),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),x1=ra.left+ra.width/2-r.left,x2=rb.left+rb.width/2-r.left,y=13,dir=x2>x1?1:-1;
       sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);sv.innerHTML=`<path d="M${x1} ${y}Q${(x1+x2)/2} -4 ${x2-dir*2} ${y-1}" fill="none" stroke="var(--t-fast)" stroke-width="2.2" stroke-linecap="round"/><path d="M${x2} ${y+1}l${-dir*7} -2.5l${dir*2.2} -6z" fill="var(--t-fast)"/>`}));
