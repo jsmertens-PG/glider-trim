@@ -35,7 +35,7 @@ jobs:
             try { pay = JSON.parse(m[1]); } catch (e) { return reply('Could not read the check data in this issue. Please submit again from the app.', false); }
             const s = pay && pay.session;
             const okArr = (a) => Array.isArray(a) && a.length >= 8 && a.length <= 30 && a.every(v => v === null || (typeof v === 'number' && v > 1000 && v < 20000));
-            const okM = s && s.m && ['L','R'].every(sd => s.m[sd] && okArr(s.m[sd].A) && okArr(s.m[sd].B));
+            const okM = s && s.m && ['L','R'].every(sd => s.m[sd] && okArr(s.m[sd].A) && okArr(s.m[sd].B) && (s.m[sd].C == null || okArr(s.m[sd].C)));
             if (!s || typeof s.gid !== 'string' || !okM) return reply('This check does not look complete or valid, so it was not added. Please submit again from the app.', false);
             // 2. clean it up
             const clip = (t, n) => typeof t === 'string' ? t.replace(/[<>]/g, '').slice(0, n) : null;
