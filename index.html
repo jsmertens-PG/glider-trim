@@ -259,7 +259,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let ST={gliders:{},sessions:{},cur:null,seeded:0};
 try{const x=JSON.parse(localStorage.getItem('pgtrim.v1'));if(x&&x.sessions)ST=Object.assign(ST,x)}catch(e){}
-if((ST.seeded||0)<3){['s-zeno2-phil-2023-08'].forEach(id=>{if(ST.sessions[id]){delete ST.sessions[id];ST.tomb=ST.tomb||{};ST.tomb[id]=Date.now()}});SEED.forEach(s=>{if(!ST.sessions[s.id]&&!(ST.tomb&&ST.tomb[s.id]))ST.sessions[s.id]=Object.assign(structuredClone(s),{created:Date.parse(s.date),updated:1})});ST.seeded=3}
+if((ST.seeded||0)<3){SEED.forEach(s=>{if(!ST.sessions[s.id]&&!(ST.tomb&&ST.tomb[s.id]))ST.sessions[s.id]=Object.assign(structuredClone(s),{created:Date.parse(s.date),updated:1})});ST.seeded=3}
 const saveLocal=()=>{try{localStorage.setItem('pgtrim.v1',JSON.stringify(ST))}catch(e){}};saveLocal();
 function persist(kind,obj){obj.updated=Date.now();ST[kind][obj.id]=obj;saveLocal();trimSchedulePush()}
 function removeObj(kind,id){delete ST[kind][id];ST.tomb=ST.tomb||{};ST.tomb[id]=Date.now();saveLocal();trimSchedulePush()}
