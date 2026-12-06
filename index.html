@@ -185,6 +185,8 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 #trimApp button:not(.cell):not(.ckb):not(.symsw):not(.sdel):not(.seg > button):not(.tsteps button), #trimApp a.btn, .rigov button, .repbar button { border-radius: 12px !important; }
 #trimApp select, #trimApp input:not([type=checkbox]):not([type=radio]), #trimApp textarea, .rigov input { border-radius: 10px !important; }
 #trimApp .cell { border-radius: 8px !important; }
+#trimApp button.lzb{min-height:40px;padding:0 12px;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:7px}#trimApp .lzb i{width:9px;height:9px;border-radius:50%;background:#b9c0bd}#trimApp .lzb.on i{background:#2e8b74;box-shadow:0 0 0 3px rgba(46,139,116,.2)}#trimApp .lzb.on{border-color:#2e8b74}#trimApp .lzb.connecting i,#trimApp .lzb.lost i{background:#d08a1e}#trimApp .lzb.err i{background:#c0392b}#page-trim .big input.lzhit{animation:lzh .6s}#page-trim .big input.lzbad{outline:3px solid var(--t-warn)}@keyframes lzh{0%{background:rgba(46,139,116,.35)}100%{background:var(--surface)}}
+
 
 #trimApp .hero .th1 { margin: 6px 0 18px !important; }
 
@@ -485,7 +487,7 @@ function symChart(svg,s,after,compact){const CA='#3d6db5',CB='#d08a1e';const dra
 /* ---------- views ---------- */
 let app=null,view='home',mTab='guided',cursor=0;
 const STEPS=[['home','Checks'],['new','Setup'],['measure','Measure'],['results','Profile'],['loops','Loops'],['gliders','Gliders']];
-function route(){charts.length=0;ro.disconnect();useG(S()&&G(S().gid));if(['measure','results','loops'].includes(view)&&!S())view='home';
+function route(){charts.length=0;if(typeof LZ!=='undefined')LZ.on=null;ro.disconnect();useG(S()&&G(S().gid));if(['measure','results','loops'].includes(view)&&!S())view='home';
   const FLOW=STEPS.filter(x=>x[0]!=='gliders'),cur=FLOW.findIndex(x=>x[0]===view);
   root.innerHTML=`<nav class="flow" aria-label="Workflow"><ol>${FLOW.map(([v,l],k)=>`<li><button type="button" class="fs ${k===cur?'on':''} ${k===0?'first':''}" data-go="${v}" ${v===view?'aria-current="step"':''} ${!S()&&['measure','results','loops'].includes(v)?'disabled':''}><i>${k+1}</i><span>${l}</span></button></li>`).join('')}</ol>
     <button type="button" class="flib ${view==='gliders'?'on':''}" data-go="gliders" title="Glider library">Gliders</button><span class="tsync" id="tsync" role="button" tabindex="0" style="cursor:pointer">${syncLabel('ok')}</span></nav><div id="app"></div>`;
@@ -640,11 +642,40 @@ function carry(s){const g=G(s.gid),prev=Object.values(ST.sessions).filter(x=>x.w
 
 /* measure */
 function seq(s){const g=G(s.gid),q=[];['L','R'].forEach(sd=>['A','B'].forEach(l=>{for(let i=0;i<N;i++)if(meas(g,l,i))q.push([sd,l,i])}));return q}
+/* laser: Bosch MT protocol over Web Bluetooth (PLR 30/40/50 C, GLM C, UD 50C). Protocol per laserlog / open3dFloorplan (MIT). */
+var LZ={st:'off',dev:null,ch:null,name:'',log:[],on:null,manual:false,
+  prof:[['00005301-0000-0041-5253-534f46540000','00004301-0000-0041-5253-534f46540000'],['02a6c0d0-0451-4000-b000-fb3210111989','02a6c0d1-0451-4000-b000-fb3210111989'],['0000fde8-0000-1000-8000-00805f9b34fb','02a6c0d2-0451-4000-b000-fb3210111989']]};
+const lzOk=()=>!!(navigator.bluetooth&&navigator.bluetooth.requestDevice);
+function lzCrc(b){let c=0xaa;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c&0x80?((c<<1)^0xa6)&255:(c<<1)&255}return c}
+function lzFrame(cmd,d){const b=[0xc0,cmd,d.length,...d];return new Uint8Array([...b,lzCrc(b)])}
+const lzHex=v=>Array.from(new Uint8Array(v.buffer,v.byteOffset,v.byteLength),x=>x.toString(16).padStart(2,'0')).join(' ');
+function lzParse(v){const n=v.byteLength;
+  if(n>=11&&v.getUint8(0)===0xc0&&v.getUint8(1)===0x55&&v.getUint8(2)===0x10){const dm=(v.getUint8(3)>>2)&63;if(dm!==1&&dm!==2)return null;const m=v.getFloat32(7,true);return isFinite(m)&&m>0?m:null}
+  if(n>=6&&(v.getUint8(0)&0xc0)===0&&v.getUint8(1)===4){const r=v.getUint32(2,true);return r?r*0.05/1000:null}return null}
+function lzLog(t){LZ.log.unshift(new Date().toTimeString().slice(0,8)+'  '+t);LZ.log.length=Math.min(LZ.log.length,30);const e=document.getElementById('lzLog');if(e)e.textContent=LZ.log.join('\n')}
+function lzSet(st){LZ.st=st;lzLog(st);document.querySelectorAll('[data-laser]').forEach(lzPaintBtn)}
+function lzPaintBtn(b){const t={off:'Connect laser',connecting:'Connecting…',on:LZ.name||'Laser on',lost:'Reconnecting…',err:'Laser: retry'}[LZ.st];b.className='lzb '+LZ.st;b.innerHTML=`<i></i>${esc(t)}`;b.title=LZ.st==='on'?'Tap to disconnect':''}
+async function lzEstablish(){const srv=await LZ.dev.gatt.connect();LZ.ch=null;
+  for(const [s,c] of LZ.prof){try{LZ.ch=await (await srv.getPrimaryService(s)).getCharacteristic(c);lzLog('service '+s.slice(0,8));break}catch(e){}}
+  if(!LZ.ch)throw new Error('No Bosch laser service on this device');
+  LZ.ch.removeEventListener('characteristicvaluechanged',lzRx);await LZ.ch.startNotifications();LZ.ch.addEventListener('characteristicvaluechanged',lzRx);
+  const f=lzFrame(0x55,[1,0]);lzLog('tx '+lzHex(new DataView(f.buffer)));
+  if(LZ.ch.properties.write)await LZ.ch.writeValueWithResponse(f);else await LZ.ch.writeValueWithoutResponse(f)}
+function lzRx(e){const v=e.target.value;if(!v)return;const m=lzParse(v);lzLog('rx '+lzHex(v)+(m?'  → '+(m*1000).toFixed(1)+' mm':''));if(m&&LZ.on)LZ.on(Math.round(m*1000))}
+async function lzDrop(){if(LZ.manual)return;lzSet('lost');for(let k=1;k<=4&&!LZ.manual;k++){await new Promise(r=>setTimeout(r,700*k));try{await lzEstablish();lzSet('on');return}catch(e){lzLog('retry '+k+' failed')}}lzSet('err')}
+async function lzToggle(){
+  if(!lzOk()){alert('The laser needs Chrome on Android or on a laptop (Bluetooth isn\'t available in this browser).');return}
+  if(LZ.st==='on'||LZ.st==='lost'){LZ.manual=true;try{LZ.dev.gatt.disconnect()}catch(e){}lzSet('off');return}
+  try{LZ.manual=false;if(!LZ.dev||LZ.st==='off'){const fl=['Bosch','PLR','GLM','UD'].map(p=>({namePrefix:p})).concat(LZ.prof.map(p=>({services:[p[0]]})));
+      LZ.dev=await navigator.bluetooth.requestDevice({filters:fl,optionalServices:LZ.prof.map(p=>p[0])});LZ.dev.addEventListener('gattserverdisconnected',lzDrop)}
+    LZ.name=(LZ.dev.name||'Laser').replace(/^Bosch\s*/i,'');lzSet('connecting');await lzEstablish();lzSet('on')}
+  catch(e){lzLog('error '+(e.message||e));lzSet(e.name==='NotFoundError'?'off':'err')}}
 function measure(){const s=S(),g=G(s.gid),q=seq(s);if(cursor>=q.length)cursor=0;
   app.innerHTML=segCss+`<style>#page-trim .mhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;padding:22px 0 12px}#page-trim .big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;padding:18px;background:var(--sunk);border:1px solid var(--line)}#page-trim .big .lab{font:700 clamp(40px,9vw,64px)/1 "Work Sans",sans-serif}#page-trim .big input{font:700 clamp(30px,7vw,44px)/1 "JetBrains Mono",monospace;width:100%;min-height:72px;text-align:right;background:var(--surface)}@media(max-width:600px){#page-trim .big{grid-template-columns:1fr}}#page-trim .grid{display:grid;grid-template-columns:52px repeat(var(--n,13),minmax(0,1fr));gap:0;margin-top:14px;font:12px "JetBrains Mono",monospace}#page-trim .grid b{font-weight:500;align-self:center;color:var(--muted)}#page-trim .cell{min-height:34px;border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:var(--muted);width:100%;padding:0;font:inherit;display:flex;align-items:center;justify-content:center}#page-trim .cell.ok{background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink)}#page-trim .pgrid{margin-top:14px;font:12px "JetBrains Mono",monospace}#page-trim .prow{display:flex;align-items:stretch;gap:8px}#page-trim .prow b{flex:0 0 40px;display:flex;align-items:center;font-weight:400;color:var(--muted)}#page-trim .pgw{flex-basis:0;display:flex;gap:6px;padding:4px 6px;background:color-mix(in srgb,var(--gc) 16%,transparent)}#page-trim .pgw .cell{flex:1 1 0;min-width:0}#page-trim .cell.nil{border:0;background:none}#page-trim .prow.pt .pgw{padding-top:9px}#page-trim .prow.pb .pgw{padding-bottom:9px}@media(max-width:600px){#page-trim .prow{gap:5px}#page-trim .prow b{flex-basis:26px;font-size:11px}#page-trim .pgw{gap:3px;padding:4px 4px}#page-trim .pgw .cell{min-height:32px;font-size:11px;letter-spacing:-.02em}#page-trim .prow.pt .pgw{padding-top:7px}#page-trim .prow.pb .pgw{padding-bottom:7px}}#page-trim .gcw.gt{padding-top:8px}#page-trim .gcw.gb{padding-bottom:8px}#page-trim .gcw.gs{margin-left:8px}#page-trim .cell.out{background:var(--surface);border:2px solid var(--t-slow);color:var(--t-slow);font-weight:700}#page-trim .cell.sus{background:var(--surface);border:2px solid var(--t-warn);color:var(--ink);font-weight:700}#page-trim .cell.cur{outline:2px solid var(--ink);outline-offset:1px}#page-trim .ent input{width:84px;min-height:40px;text-align:right;font-family:"JetBrains Mono",monospace}</style>
   <div class="mhead"><div><h2 class="th1">Measure</h2><div class="muted">${esc(s.wing)} · ${esc(g.model+' '+g.size)} · ${esc(s.date)} · <span id="cnt">${filled(s)}/${total(s)}</span> lines</div></div>
-  ${chips('mt',mTab,[['guided','Guided'],['table','Table'],['import','Paste / import']])}</div><div id="mbody"></div>
-  <div class="row" style="padding-top:18px"><button class="pri" id="toRes">See the profile</button><button class="ghost" data-go="new">Setup &amp; loops</button></div>`;
+  <div class="row" style="gap:8px;align-items:center">${mTab==='import'?'':'<button type="button" data-laser></button>'}${chips('mt',mTab,[['guided','Guided'],['table','Table'],['import','Paste / import']])}</div></div><div id="mbody"></div>
+  <div class="row" style="padding-top:18px"><button class="pri" id="toRes">See the profile</button><button class="ghost" data-go="new">Setup &amp; loops</button></div>${LZ.log.length?`<details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Laser log</summary><pre id="lzLog" class="mono" style="font-size:11px;white-space:pre-wrap;margin:6px 0 0">${esc(LZ.log.join('\n'))}</pre></details>`:''}`;
+  app.querySelectorAll('[data-laser]').forEach(b=>{lzPaintBtn(b);b.onclick=lzToggle});LZ.on=null;
   app.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{mTab=b.dataset.mt;measure()});$('toRes').onclick=()=>go('results');
   const body=$('mbody');
   if(mTab==='guided'){const paint=()=>{const [sd,l,i]=q[cursor],v=s.m[sd][l][i],f=g[l][i];
@@ -662,10 +693,13 @@ function measure(){const s=S(),g=G(s.gid),q=seq(s);if(cursor>=q.length)cursor=0;
     inp.oninput=live;live();inp.focus({preventScroll:true});
     const step=d=>{cursor=Math.max(0,Math.min(q.length-1,cursor+d));paint()};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();step(1)}};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('skip').onclick=()=>{s.m[sd][l][i]=null;persist('sessions',s);step(1)};
-    body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{cursor=+b.dataset.q;paint()})};paint()}
+    body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{cursor=+b.dataset.q;paint()});
+    LZ.on=mm=>{inp.value=mm;live();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}const bad=suspicious(s,sd,l,i);inp.classList.remove('lzbad','lzhit');void inp.offsetWidth;inp.classList.add(bad?'lzbad':'lzhit');
+      if(!bad&&cursor<q.length-1)setTimeout(()=>{if(q[cursor][0]===sd&&q[cursor][1]===l&&q[cursor][2]===i)step(1)},450)}};paint()}
   else if(mTab==='table'){body.innerHTML=`<div class="scroll"><table class="ent"><thead><tr><th>Pos</th><th>L A</th><th>L B</th><th>R A</th><th>R B</th><th>AoA L</th><th>AoA R</th><th>A L−R</th></tr></thead><tbody>${Array.from({length:N},(_,i)=>`<tr style="background:color-mix(in srgb,${RCOL[grp(i)]} 8%,transparent);${i===4||i===8?'border-top:2px solid var(--ink)':''}"><td style="box-shadow:inset 4px 0 0 ${RCOL[grp(i)]};padding-left:10px">${i+1}</td>${['L','R'].map(sd=>['A','B'].map(l=>`<td>${!meas(g,l,i)?(isStab(g,l,i)?'<span class="muted" style="font-size:.8rem">stabilo</span>':''):`<input data-c="${sd}${l}${i}" inputmode="decimal" value="${s.m[sd][l][i]??''}" aria-label="${SIDE[sd]} ${l}${i+1}">`}</td>`).join('')).join('')}<td class="num" id="aL${i}"></td><td class="num" id="aR${i}"></td><td class="num" id="sy${i}"></td></tr>`).join('')}</tbody></table></div>`;
     const calc=()=>{for(let i=0;i<N;i++){['L','R'].forEach(sd=>{const a=aoa(s,sd,i,false),e=$('a'+sd+i);e.textContent=fmt(a);e.className='num '+cls(a,s)});const la=s.m.L.A[i],ra=s.m.R.A[i];$('sy'+i).textContent=la!=null&&ra!=null?fmt(la-ra):'–'}$('cnt').textContent=filled(s)+'/'+total(s)};calc();
     body.addEventListener('input',e=>{const c=e.target.dataset.c;if(!c)return;const x=e.target.value.trim()===''?null:parseFloat(e.target.value.replace(',','.'));if(x!=null&&isNaN(x))return;s.m[c[0]][c[1]][+c.slice(2)]=x;calc();persist('sessions',s)});
+    LZ.on=mm=>{const el=document.activeElement;if(!el||!el.dataset||!el.dataset.c)return;el.value=mm;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}};
     body.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset.c)return;const c=e.target.dataset.c,nx=body.querySelector(`[data-c="${c.slice(0,2)}${+c.slice(2)+1}"]`);if(nx){e.preventDefault();nx.focus();nx.select()}})}
   else{body.innerHTML=`<p>Export or copy the results from ParaFly24, then paste them here or open the file. Lines are matched by side and line name: L/R or left/right with A1a…A8a, A9…A13 and B1…B13 (A…b points and C lines are skipped). Without names, paste the numbers in order: left A 1–13, left B 1–13, right A 1–13, right B 1–13.</p>
     <textarea id="impTa" rows="7" class="mono" placeholder="L;A1a;7755&#10;L;B1;7709&#10;…"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="impBtn">Import</button><label class="row" style="gap:6px"><span class="muted">or file</span><input type="file" id="impFile" accept=".csv,.txt,.tsv,text/*"></label></div><p id="impMsg" class="muted"></p>
