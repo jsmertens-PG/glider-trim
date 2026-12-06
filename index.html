@@ -194,25 +194,26 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 #page-trim .ck .ckp, #page-trim .ck .ckempty { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(20,32,29,.06); }
 #page-trim .cks { gap: 16px; }
 
-/* workflow stepper */
-#trimApp .flow { display: flex; align-items: center; gap: 10px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
-#trimApp .flow ol { list-style: none; margin: 0; padding: 2px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
+/* workflow stepper: arrow-shaped steps */
+#trimApp .flow { display: flex; align-items: center; gap: 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+#trimApp .flow ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; filter: drop-shadow(0 1px 1.5px rgba(20,32,29,.18)); }
 #trimApp .flow ol::-webkit-scrollbar { display: none; }
-#trimApp .flow li { flex: none; display: flex; align-items: center; }
-#trimApp .flow .fa { color: #9aa4a1; width: 18px; justify-content: center; } #trimApp .flow .fa svg { width: 16px; height: 16px; }
-#trimApp .flow .fs, #trimApp .flow .fs:hover { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 13px 0 6px; border: 1.5px solid var(--line); border-radius: 999px !important; background: var(--surface); box-shadow: 0 1px 2px rgba(20,32,29,.06); color: var(--ink); font-size: .92rem; font-weight: 600; white-space: nowrap; }
-#trimApp .flow .fs i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 700 12px "JetBrains Mono", monospace; background: #eef1f0; color: var(--muted); }
-#trimApp .flow .fs.done { border-color: color-mix(in srgb, #2e8b74 55%, var(--line)); } #trimApp .flow .fs.done i { background: #2e8b74; color: #fff; }
-#trimApp .flow .fs.on { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 4px 12px -4px rgba(20,32,29,.45); } #trimApp .flow .fs.on i { background: #fff; color: var(--ink); }
-#trimApp .flow .fs:disabled { opacity: .45; box-shadow: none; }
+#trimApp .flow li { flex: none; display: flex; } #trimApp .flow li + li { margin-left: -6px; }
+#trimApp .flow .fs, #trimApp .flow .fs:hover { --tip: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 calc(var(--tip) + 12px) 0 calc(var(--tip) + 10px); border: 0 !important; border-radius: 0 !important; box-shadow: none; background: #e9eeec; color: var(--ink); font-size: .92rem; font-weight: 600; white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%); }
+#trimApp .flow .fs.first { padding-left: 14px; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); border-radius: 10px 0 0 10px !important; }
+#trimApp .flow .fs:hover { background: #dde4e1; }
+#trimApp .flow .fs i { font-style: normal; font: 700 12px "JetBrains Mono", monospace; color: var(--muted); }
+#trimApp .flow .fs.on, #trimApp .flow .fs.on:hover { background: var(--ink); color: #fff; } #trimApp .flow .fs.on i { color: #9fd9c5; }
+#trimApp .flow .fs:disabled { color: #a7afac; background: #f1f4f3; } #trimApp .flow .fs:disabled i { color: #b9c0bd; }
 #trimApp .flow .flib, #trimApp .flow .flib:hover { flex: none; min-height: 34px; padding: 0 12px; border: 1px dashed var(--line); border-radius: 999px !important; background: none; box-shadow: none; font-size: .85rem; color: var(--muted); }
 #trimApp .flow .flib.on { border-style: solid; border-color: var(--ink); color: var(--ink); font-weight: 600; }
 #trimApp .flow .tsync { flex: none; margin-left: 0; }
 @media (max-width: 600px) {
-  #trimApp .flow { gap: 6px; padding: 8px 0 10px; } #trimApp .flow ol { gap: 2px; }
-  #trimApp .flow .fs, #trimApp .flow .fs:hover { min-height: 34px; padding: 0 10px 0 4px; gap: 5px; font-size: .82rem; } #trimApp .flow .fs i { width: 22px; height: 22px; font-size: 11px; }
-  #trimApp .flow .fa { width: 12px; } #trimApp .flow .fa svg { width: 12px; height: 12px; }
-  #trimApp .flow .fs:not(.on) span { display: none; } #trimApp .flow .fs:not(.on), #trimApp .flow .fs:not(.on):hover { padding: 0 5px; } #trimApp .flow ol { justify-content: space-between; } #trimApp .flow .fa { width: 16px; }
+  #trimApp .flow { padding: 8px 0 10px; }
+  #trimApp .flow .fs, #trimApp .flow .fs:hover { --tip: 11px; min-height: 36px; gap: 6px; font-size: .84rem; padding: 0 calc(var(--tip) + 7px) 0 calc(var(--tip) + 6px); }
+  #trimApp .flow .fs.first { padding-left: 10px; }
+  #trimApp .flow .fs:not(.on) span { display: none; }
   #trimApp .flow .flib { display: none; }
 }
 /* bigger brand on computers */
@@ -485,7 +486,7 @@ let app=null,view='home',mTab='guided',cursor=0;
 const STEPS=[['home','Checks'],['new','Setup'],['measure','Measure'],['results','Profile'],['loops','Loops'],['gliders','Gliders']];
 function route(){charts.length=0;ro.disconnect();useG(S()&&G(S().gid));if(['measure','results','loops'].includes(view)&&!S())view='home';
   const FLOW=STEPS.filter(x=>x[0]!=='gliders'),cur=FLOW.findIndex(x=>x[0]===view);
-  root.innerHTML=`<nav class="flow" aria-label="Workflow"><ol>${FLOW.map(([v,l],k)=>`${k?'<li class="fa" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h10M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li>':''}<li><button type="button" class="fs ${k===cur?'on':''} ${cur>k&&S()?'done':''}" data-go="${v}" ${v===view?'aria-current="step"':''} ${!S()&&['measure','results','loops'].includes(v)?'disabled':''}><i>${cur>k&&S()?'✓':k+1}</i><span>${l}</span></button></li>`).join('')}</ol>
+  root.innerHTML=`<nav class="flow" aria-label="Workflow"><ol>${FLOW.map(([v,l],k)=>`<li><button type="button" class="fs ${k===cur?'on':''} ${k===0?'first':''}" data-go="${v}" ${v===view?'aria-current="step"':''} ${!S()&&['measure','results','loops'].includes(v)?'disabled':''}><i>${k+1}</i><span>${l}</span></button></li>`).join('')}</ol>
     <button type="button" class="flib ${view==='gliders'?'on':''}" data-go="gliders" title="Glider library">Gliders</button><span class="tsync" id="tsync" role="button" tabindex="0" style="cursor:pointer">${syncLabel('ok')}</span></nav><div id="app"></div>`;
   {const on=root.querySelector('.flow .fs.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
   try{const nv=document.getElementById('tbar');if(nv)root.style.setProperty('--tnav',(nv.offsetHeight)+'px')}catch(e){}
