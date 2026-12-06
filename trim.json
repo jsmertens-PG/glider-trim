@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796584643570,
+ "updated": 1796584666700,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -645,6 +645,160 @@
    "by": "Phil",
    "created": 1796582109461,
    "updated": 1796582109461
+  },
+  "s-mxc8489r39br": {
+   "id": "s-mxc8489r39br",
+   "gid": "g-alpina5-xs",
+   "wing": "My Alpina 5 XS",
+   "date": "2026-12-06",
+   "hours": "",
+   "note": "",
+   "tol": 10,
+   "target": 0,
+   "lv": [
+    0,
+    -9,
+    -14,
+    -18
+   ],
+   "m": {
+    "L": {
+     "A": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "B": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "R": {
+     "A": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "B": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "lp": {
+    "L": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 1,
+       "p": 1
+      }
+     ],
+     "B": [
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      }
+     ]
+    },
+    "R": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 1,
+       "p": 1
+      }
+     ],
+     "B": [
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      },
+      {
+       "c": 1,
+       "p": 1
+      }
+     ]
+    }
+   },
+   "created": 1796584655584,
+   "updated": 1796584664392
   }
  },
  "tomb": {
