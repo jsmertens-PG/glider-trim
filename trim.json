@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796591471860,
+ "updated": 1796591561151,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -876,7 +876,8 @@
     }
    },
    "created": 1796591095244,
-   "updated": 1796591469582
+   "updated": 1796591558934,
+   "locked": true
   }
  },
  "tomb": {
