@@ -211,9 +211,10 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 #trimApp .flow .tsync { flex: none; margin-left: 0; }
 @media (max-width: 600px) {
   #trimApp .flow { padding: 8px 0 10px; }
-  #trimApp .flow .fs, #trimApp .flow .fs:hover { --tip: 11px; min-height: 36px; gap: 6px; font-size: .84rem; padding: 0 calc(var(--tip) + 7px) 0 calc(var(--tip) + 6px); }
-  #trimApp .flow .fs.first { padding-left: 10px; }
-  #trimApp .flow .fs:not(.on) span { display: none; }
+  #trimApp .flow ol { width: 100%; } #trimApp .flow li { flex: 1 1 auto; } #trimApp .flow li + li { margin-left: -5px; }
+  #trimApp .flow .fs, #trimApp .flow .fs:hover { --tip: 9px; width: 100%; justify-content: center; min-height: 36px; gap: 0; font-size: .76rem; letter-spacing: -.01em; padding: 0 calc(var(--tip) + 2px) 0 calc(var(--tip) + 4px); }
+  #trimApp .flow .fs.first { padding-left: 6px; }
+  #trimApp .flow .fs i { display: none; }
   #trimApp .flow .flib { display: none; }
 }
 /* bigger brand on computers */
