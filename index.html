@@ -186,7 +186,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 #trimApp select, #trimApp input:not([type=checkbox]):not([type=radio]), #trimApp textarea, .rigov input { border-radius: 10px !important; }
 #trimApp .cell { border-radius: 8px !important; }
 #page-trim .ent input.lzwild{outline:3px solid var(--t-warn)}
-#page-trim .fig.chordfig{height:190px}#page-trim .stickyfig .fig.fig2{height:150px;position:relative}#page-trim .stickyfig .fig.fig2 svg{height:100%}#page-trim .flab{position:absolute;right:6px;top:2px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}@media(max-width:600px){#page-trim .stickyfig .fig.fig2{height:112px}}#page-trim .chips3{margin:2px 0 4px}#page-trim .chips3 .seg button{min-height:32px;font-size:13px;padding:0 10px}
+#page-trim .fig.chordfig{height:190px}#page-trim .stickyfig .fig.fig2{height:150px;position:relative}#page-trim .stickyfig .fig.fig2 svg{height:100%}#page-trim .flab{position:absolute;right:6px;top:2px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}@media(max-width:600px){#page-trim .stickyfig .fig.fig2{height:112px}}#page-trim .chips3{margin:2px 0 4px}#page-trim .chips3 .seg button,#page-trim .chips3 .seg button:hover{min-height:32px;font-size:13px;padding:0 10px}
 #page-trim .prow.pgap{margin-top:8px}
 #trimApp .cklk{display:inline-flex;margin-left:6px;color:var(--muted);vertical-align:-1px}#trimApp .cklk svg{width:11px;height:13px}#trimApp button.lockb{min-height:40px;padding:0 12px;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:#2e8b74;display:inline-flex;align-items:center;gap:6px}#trimApp button.lockb.on{color:var(--ink);background:var(--sunk);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}#trimApp button.lockb.lzflash{animation:lzf .7s}#page-trim input[readonly]{color:var(--muted)}#page-trim .lzlock,#trimApp .lzlock{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;margin:0 0 6px;border:1px solid var(--line);border-left:4px solid var(--t-warn);background:var(--surface);font-size:.9rem}#trimApp .lzlock.lzflash{animation:lzf .7s}@keyframes lzf{0%{background:rgba(208,138,30,.35)}100%{background:var(--surface)}}
 
@@ -501,20 +501,23 @@ function spanChart(svg,s,mode,metric){const VF=metric==='rear'?rear:aoa;const dr
 function chordChart(svg,s,mode){const draw=()=>{const Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;const t=tol(s),plan=mode==='plan'&&anyPlan(s),F='font-family="var(--font-data)"';
   const prof=(sd,k,af)=>{const st=gs(s,sd,k,af);return[0,st.aoa,st.aoa!=null&&st.rear!=null?st.aoa+st.rear:null]};
   let mx=Math.max(20,t+5);['L','R'].forEach(sd=>[0,1,2].forEach(k=>[false,true].forEach(af=>prof(sd,k,af).forEach(v=>{if(v!=null)mx=Math.max(mx,Math.abs(v)+4)}))));
-  const pl=30,pt=16,pb=22,gap=10,pw=(Wd-pl-gap*2)/3,y=v=>pt+(H-pt-pb)/2-v*(H-pt-pb)/(2*mx);
+  const nar=Wd<520,pl=nar?24:30,pt=26,pb=18,gap=nar?3:6,mid=nar?8:14,pw=(Wd-pl-gap*4-mid)/6,y=v=>pt+(H-pt-pb)/2-v*(H-pt-pb)/(2*mx);
+  const order=[['L',2],['L',1],['L',0],['R',0],['R',1],['R',2]];
   let h='';const st=mx>24?10:5;
-  for(let v=-Math.floor(mx/st)*st;v<=mx;v+=st)h+=`<text x="${pl-5}" y="${y(v)+3}" text-anchor="end" font-size="9" ${F} fill="${v?'var(--muted)':'var(--ink)'}">${v>0?'+':''}${v}</text>`;
-  [0,1,2].forEach(k=>{const x0=pl+k*(pw+gap),X=j=>x0+pw*(.16+.34*j);
+  for(let v=-Math.floor(mx/st)*st;v<=mx;v+=st)h+=`<text x="${pl-4}" y="${y(v)+3}" text-anchor="end" font-size="${nar?8:9}" ${F} fill="${v?'var(--muted)':'var(--ink)'}">${v>0?'+':''}${v}</text>`;
+  const px=j=>pl+j*(pw+gap)+(j>=3?mid-gap:0);
+  order.forEach(([sd,k],j)=>{const x0=px(j),X=c=>x0+pw*(.18+.32*c);
     h+=`<rect x="${x0}" y="${pt}" width="${pw}" height="${H-pt-pb}" fill="${RCOL[k]}" opacity=".08" rx="4"/><rect x="${x0}" y="${y(t)}" width="${pw}" height="${y(-t)-y(t)}" fill="var(--t-band)"/>`;
     for(let v=-Math.floor(mx/st)*st;v<=mx;v+=st)if(v)h+=`<line x1="${x0}" x2="${x0+pw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="2 3"/>`;
     h+=`<line x1="${x0}" x2="${x0+pw}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width=".8"/>`;
-    ['A','B','C'].forEach((l,j)=>h+=`<text x="${X(j)}" y="${H-pb+13}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">${l}</text>`);
-    h+=`<text x="${x0+6}" y="${pt+11}" font-size="10" font-weight="700" fill="${RCOL[k]}">${k+1}</text><text x="${x0+16}" y="${pt+11}" font-size="9" fill="var(--muted)">${GRN()[k]}</text>`;
-    ['L','R'].forEach(sd=>{const line=(vals,op,w)=>{const p=vals.map((v,j)=>v==null?null:[X(j)+(sd==='L'?-3:3),y(v)]);let d='';p.forEach((q,j)=>{if(!q)return;d+=(d&&p[j-1]?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)});
-        h+=`<path d="${d}" fill="none" stroke="${RCOL[k]}" stroke-width="${w}" opacity="${op}" ${sd==='R'?'stroke-dasharray="5 3"':''} stroke-linecap="round" stroke-linejoin="round"/>`;
-        p.forEach((q,j)=>{if(q&&j)h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${op<1?2.4:3.4}" fill="${sd==='L'?RCOL[k]:'var(--surface)'}" stroke="${RCOL[k]}" stroke-width="1.6" opacity="${op}"/>`})};
-      if(plan)line(prof(sd,k,false),.3,1.4);line(prof(sd,k,plan),1,2.2)})});
-  h+=`<text x="${pl}" y="10" font-size="9" fill="var(--t-fast)" font-weight="600">▲ longer than factory (faster)</text><text x="${Wd-2}" y="10" font-size="9" fill="var(--muted)" text-anchor="end">— L  - - R</text>`;
+    ['A','B','C'].forEach((l,c)=>h+=`<text x="${X(c)}" y="${H-pb+12}" text-anchor="middle" font-size="${nar?8.5:10}" font-weight="600" fill="var(--muted)">${l}</text>`);
+    h+=`<rect x="${x0+pw/2-9}" y="${pt-12}" width="18" height="11" rx="5.5" fill="${RCOL[k]}"/><text x="${x0+pw/2}" y="${pt-3.6}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${k+1}</text>`;
+    const line=(vals,op,w)=>{const p=vals.map((v,c)=>v==null?null:[X(c),y(v)]);let d='';p.forEach((q,c)=>{if(!q)return;d+=(d&&p[c-1]?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)});
+      h+=`<path d="${d}" fill="none" stroke="${op<1?'var(--muted)':RCOL[k]}" stroke-width="${w}" opacity="${op}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      p.forEach((q,c)=>{if(q&&c){const v=vals[c],out=Math.abs(v)>t;h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${op<1?2.2:3.2}" fill="${op<1?'var(--surface)':out?(v>0?'var(--t-fast)':'var(--t-slow)'):RCOL[k]}" stroke="${op<1?'var(--muted)':RCOL[k]}" stroke-width="1.4" opacity="${op<1?.6:1}"/>`}})};
+    if(plan)line(prof(sd,k,false),.55,1.2);line(prof(sd,k,plan),1,2.2)});
+  const lx=px(0),rx=px(3);h+=`<text x="${(lx+px(2)+pw)/2}" y="9" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="var(--muted)" font-weight="600">LEFT</text><text x="${(rx+px(5)+pw)/2}" y="9" text-anchor="middle" font-size="9.5" letter-spacing=".08em" fill="var(--muted)" font-weight="600">RIGHT</text>`;
+  h+=`<line x1="${px(3)-mid/2}" x2="${px(3)-mid/2}" y1="${pt-2}" y2="${H-pb+2}" stroke="var(--ink)" stroke-width="1"/>`;
   svg.innerHTML=h};charts.push(draw);ro.observe(svg);draw()}
 const SYMT=30; // left–right limit per line (DHV check: ±30 mm)
 const SYMC={A:'#3d6db5',B:'#d08a1e',C:'#5b6770'};
@@ -646,7 +649,7 @@ function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').loc
 
 /* setup */
 function chips(name,val,opts){return`<div class="seg" role="radiogroup">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${v===val}" data-${name}="${esc(v)}">${esc(l)}</button>`).join('')}</div>`}
-const segCss=`<style>#page-trim .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink)}#page-trim .seg button{border:0;border-right:1px solid var(--line);min-height:40px;padding:0 12px;font-size:15px}#page-trim .seg button:last-child{border-right:0}#page-trim .seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}#page-trim .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#page-trim .form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}</style>`;
+const segCss=`<style>#page-trim .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink)}#page-trim .seg button,#page-trim .seg button:hover{border:0;border-right:1px solid var(--line);min-height:40px;padding:0 12px;font-size:15px}#page-trim .seg button:last-child{border-right:0}#page-trim .seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}#page-trim .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}#page-trim .form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}</style>`;
 function riserSketch(s,sd,key,hl){const g=G(s.gid),R=g&&RIG[g.rig],aux=!!(R&&R.aux),c3=is3(g),W=c3?540:372,H=170,top=40,by=top+30;
   const Ax=[38,98,aux?166:158],Bx=[238,296,354],Cx=[406,462,518],sA=(Ax[0]+Ax[1])/2,sB=Bx[1],sC=Cx[1];
   const mail=(x,l,k,sx)=>{const v=s.lp[sd][l][k][key],on=hl===sd+l+k,col=RCOL[k],dim=hl&&!on?.4:1,c=carries(g,l,k).split(' ');
@@ -785,7 +788,7 @@ function importText(s,txt){const g=G(s.gid);let n=0,skip=0;const RR=RIG[g.rig];
 function results(){const s=S(),g=G(s.gid);
   app.innerHTML=`<style>#page-trim .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}#page-trim .kp div{border-top:2px solid var(--ink);padding-top:6px}#page-trim .kp b{display:block;font:700 30px/1.1 "JetBrains Mono",monospace}</style>
   ${EXNOTE[s.id]?`<p class="exnote">${esc(EXNOTE[s.id])}</p>`:''}<div style="padding:24px 0 4px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><div class="muted">${esc(s.wing)} · ${esc(g.model+' '+g.size)} · ${esc(s.date)}${s.hours?` · ${esc(s.hours)} h`:''}</div><h2 class="th1">${outCount(s,false)}</h2></div><div class="row" style="flex:none;gap:6px;margin-top:4px"><button type="button" class="quiet" data-report>Report PDF</button>${trimCanSync()||s.by?'':'<button type="button" class="quiet" data-submit>Submit</button>'}</div></div>
-  ${is3(g)?`<section class="card"><h3 style="font-size:20px">Profile front to back</h3><p class="muted" style="margin:4px 0 8px">Per riser group: B and C rows vs factory, relative to A. Flat = as designed. Band ±${tol(s)} mm.</p>
+  ${is3(g)?`<section class="card"><h3 style="font-size:20px">Profile front to back</h3><p class="muted" style="margin:4px 0 8px">Each riser group, left and right: how far the B and C rows sit from factory, relative to A. Flat = as designed; up = rear longer (faster). Band ±${tol(s)} mm.</p>
   <div class="fig chordfig"><svg id="chord" role="img" aria-label="Chordwise profile per riser group"></svg></div></section>`:''}
   <section class="card"><h3 style="font-size:20px">${is3(g)?'Front (A−B) across the span':'AoA profile across the span'}</h3><p class="muted" style="margin:4px 0 8px">Factory (A−B) − measured (A−B). Band ±${tol(s)} mm.</p>
   <div class="fig"><svg id="span" role="img" aria-label="AoA deviation per position"></svg></div></section>
