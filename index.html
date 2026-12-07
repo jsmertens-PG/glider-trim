@@ -185,6 +185,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 4px 14px 60px; }
 #trimApp button:not(.cell):not(.ckb):not(.symsw):not(.sdel):not(.seg > button):not(.tsteps button), #trimApp a.btn, .rigov button, .repbar button { border-radius: 12px !important; }
 #trimApp select, #trimApp input:not([type=checkbox]):not([type=radio]), #trimApp textarea, .rigov input { border-radius: 10px !important; }
 #trimApp .cell { border-radius: 8px !important; }
+#page-trim .ck .ckact{position:absolute;top:8px;right:8px;display:flex;gap:6px}#page-trim .ck .ckact .sdel{position:static}
 #page-trim .ent input.lzwild{outline:3px solid var(--t-warn)}
 #page-trim .fig.chordfig{height:190px}#page-trim .stickyfig .fig.fig2{height:150px;position:relative}#page-trim .stickyfig .fig.fig2 svg{height:100%}#page-trim .flab{position:absolute;right:6px;top:2px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}@media(max-width:600px){#page-trim .stickyfig .fig.fig2{height:112px}}#page-trim .chips3{margin:2px 0 4px}#page-trim .chips3 .seg button,#page-trim .chips3 .seg button:hover{min-height:32px;font-size:13px;padding:0 10px}
 #page-trim .prow.pgap{margin-top:8px}
@@ -627,7 +628,7 @@ function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').loc
 #page-trim .ck{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px -8px rgba(0,0,0,.18);overflow:hidden}
 #page-trim .ckb,#page-trim .ckb:hover{display:block;width:100%;text-align:left;background:none;border:0;box-shadow:none;border-radius:0;padding:12px 14px 12px;min-height:0;cursor:pointer}
 #page-trim .ck:hover{border-color:var(--muted)}
-#page-trim .ckh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding-right:64px;font-size:.95rem}#page-trim .ckh b{font-size:1.05rem}
+#page-trim .ckh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding-right:128px;font-size:.95rem}#page-trim .ckh b{font-size:1.05rem}
 #page-trim .tag{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--t-fast);border:1px solid currentColor;border-radius:999px;padding:1px 7px}
 #page-trim .ckp{display:block;width:100%;height:56px;margin:10px 0 8px}
 #page-trim .ckempty{height:56px;margin:10px 0 8px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.82rem;color:var(--muted)}
@@ -641,10 +642,14 @@ function home(){const ss=Object.values(ST.sessions).sort((a,b)=>(b.date||'').loc
       ${g&&f?miniProf(s):`<div class="ckempty">${f?'':'Not measured yet'}</div>`}
       <div class="ckf"><span class="pill">${f}/${T} lines</span>${f?`<span class="pill ${out?'slow':'okc'}">${out?out+(out>1?' risers out':' riser out'):'in trim'}</span>`:''}${anyPlan(s)?'<span class="pill">loops planned</span>':''}${s.hours?`<span class="pill">${esc(s.hours)} h</span>`:''}</div>
       ${s.note?`<div class="ckn muted">${esc(s.note)}</div>`:''}</button>
-      <button type="button" class="sdel" data-del="${esc(s.id)}" aria-label="Delete check ${esc(s.date)}">Delete</button></article>`}).join('')}</div>`).join('')||'<p class="muted">No checks yet.</p>'}`;
+      <div class="ckact"><button type="button" class="sdel scopy" data-copy="${esc(s.id)}" aria-label="Copy check ${esc(s.date)}">Copy</button><button type="button" class="sdel" data-del="${esc(s.id)}" aria-label="Delete check ${esc(s.date)}">Delete</button></div></article>`}).join('')}</div>`).join('')||'<p class="muted">No checks yet.</p>'}`;
   $('newChk').onclick=()=>{ST.cur=null;go('new')};$('syncBtn').onclick=openSync;
   app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ST.cur=b.dataset.open;saveLocal();const s=S();go(filled(s)<Math.min(total(s),4)?'measure':'results')});
   if($('exBtn'))$('exBtn').onclick=()=>{ST.cur=EX;saveLocal();go('results')};
+  app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const o=ST.sessions[b.dataset.copy];if(!o)return;const n=JSON.parse(JSON.stringify(o)),now=Date.now(),d=new Date();
+    n.id=uid('s-');n.parent=o.id;n.date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');n.created=now;n.updated=now;delete n.locked;delete n.by;delete n.src;
+    n.note='Copy of '+o.date+(o.note?' · '+o.note:'');['L','R'].forEach(sd=>Object.values(n.lp?.[sd]||{}).forEach(a=>a.forEach(x=>{x.c=x.p})));
+    persist('sessions',n);ST.cur=n.id;saveLocal();go('measure')});
   app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.classList.contains('arm')){const id=b.dataset.del;removeObj('sessions',id);if(ST.cur===id)ST.cur=null;saveLocal();go('home')}else{app.querySelectorAll('.sdel.arm').forEach(x=>{x.classList.remove('arm');x.textContent='Delete'});b.classList.add('arm');b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='Delete'}},4000)}})}
 
 /* setup */
