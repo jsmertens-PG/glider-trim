@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796620258209,
+ "updated": 1796762454599,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -1076,6 +1076,210 @@
    },
    "created": 1796619553395,
    "updated": 1796620256066
+  },
+  "s-mxf5yblyp2ox": {
+   "id": "s-mxf5yblyp2ox",
+   "gid": "g-ufo-14",
+   "wing": "My UFO 14",
+   "date": "2026-12-08",
+   "hours": "100",
+   "note": "Jolene ",
+   "tol": 10,
+   "target": 0,
+   "lv": [
+    0,
+    -9,
+    -14,
+    -18
+   ],
+   "m": {
+    "L": {
+     "A": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "B": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "C": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "R": {
+     "A": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "B": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "C": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "lp": {
+    "L": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "B": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "C": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ]
+    },
+    "R": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "B": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "C": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ]
+    }
+   },
+   "created": 1796762419272,
+   "updated": 1796762452210
   }
  },
  "tomb": {
