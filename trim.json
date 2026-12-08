@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796762454599,
+ "updated": 1796762476646,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -1082,7 +1082,7 @@
    "gid": "g-ufo-14",
    "wing": "My UFO 14",
    "date": "2026-12-08",
-   "hours": "100",
+   "hours": "999",
    "note": "Jolene ",
    "tol": 10,
    "target": 0,
@@ -1279,7 +1279,7 @@
     }
    },
    "created": 1796762419272,
-   "updated": 1796762452210
+   "updated": 1796762475387
   }
  },
  "tomb": {
