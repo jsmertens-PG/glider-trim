@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": 1796762476646,
+ "updated": 1798008274663,
  "gliders": {
   "g-zeno2-s": {
    "id": "g-zeno2-s",
@@ -1280,6 +1280,234 @@
    },
    "created": 1796762419272,
    "updated": 1796762475387
+  },
+  "s-mxzrnspi7key": {
+   "id": "s-mxzrnspi7key",
+   "gid": "g-lynx2-l",
+   "wing": "My Lynx 2 L",
+   "date": "2026-12-22",
+   "hours": "100",
+   "note": "Souny",
+   "tol": 10,
+   "target": 0,
+   "lv": [
+    0,
+    -9,
+    -14,
+    -18
+   ],
+   "m": {
+    "L": {
+     "A": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "B": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "C": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "R": {
+     "A": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "B": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "C": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "lp": {
+    "L": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "B": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "C": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ]
+    },
+    "R": {
+     "A": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "B": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ],
+     "C": [
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      },
+      {
+       "c": 0,
+       "p": 0
+      }
+     ]
+    }
+   },
+   "created": 1798008203286,
+   "updated": 1798008272362
   }
  },
  "tomb": {
